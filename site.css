@@ -381,7 +381,8 @@ section { padding: 4.25rem 0; text-align: center; }
   background: var(--brand);
   border-radius: 4px;
 }
-.bar-night { background: var(--brand-hover); }
+.bar-practice { width: 70%; }
+.bar-night { width: 60%; background: var(--brand-hover); }
 .phone-left { margin: 0; }
 .phone-drive {
   border-top: 1px solid var(--line);
@@ -617,6 +618,66 @@ section { padding: 4.25rem 0; text-align: center; }
 .close img { height: 72px; width: auto; margin: 0 auto 1rem; }
 .close h2 { color: var(--surface); font-size: clamp(1.8rem, 1.3rem + 1.5vw, 2.5rem); }
 .close .subtitle { color: var(--surface); }
+#demo { scroll-margin-top: 5.5rem; }
+
+.lead-form {
+  position: relative;
+  width: min(100%, 32rem);
+  margin: 1.5rem auto 0;
+  padding: 1.25rem 1.25rem 1.35rem;
+  text-align: left;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+.lead-form.on-card {
+  width: 100%;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  background: transparent;
+}
+.lead-form label {
+  display: block;
+  font-weight: 600;
+  margin: 0.85rem 0 0.3rem;
+}
+.lead-form .hint { color: var(--muted); font-weight: 400; }
+.lead-form input,
+.lead-form select {
+  width: 100%;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.lead-form input[aria-invalid="true"],
+.lead-form select[aria-invalid="true"] { border-color: var(--ink); border-width: 2px; }
+.lead-form .btn { margin-top: 1rem; }
+.btn:disabled { cursor: wait; }
+.field-error {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.field-error:empty { margin: 0; }
+.form-note { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.875rem; }
+.form-status { margin: 0.75rem 0 0; font-weight: 600; }
+.form-status:empty { margin: 0; }
+.form-status[data-state="success"] { color: var(--brand); }
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 footer {
   border-top: 1px solid var(--line);
@@ -636,6 +697,7 @@ footer {
 .footer-bar p { margin: 0; }
 
 /* Legal pages still use the row nav. */
+.legal-nav { border: 0; padding: 0; }
 .foot {
   display: flex;
   justify-content: space-between;

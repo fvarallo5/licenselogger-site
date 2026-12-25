@@ -89,6 +89,10 @@ test("privacy and terms omit the speed rule and banned product words", () => {
   const terms = fs.readFileSync("terms.html", "utf8");
   expect(terms).toContain("your state's licensing agency");
   expect(terms).toMatch(/every minute behind the wheel counts/i);
+  const privacy = fs.readFileSync("privacy.html", "utf8");
+  expect(privacy).toContain("Supabase");
+  expect(privacy).toContain("Resend");
+  expect(privacy).toContain("support@licenselogger.com");
 });
 
 test("hero picture has no overlap at 1024, 1280, and 1440", async ({ page }) => {
@@ -116,44 +120,130 @@ test("hero picture has no overlap at 1024, 1280, and 1440", async ({ page }) => 
   }
 });
 
-async function submitAndRead(page, form, status, body) {
-  await page.route("**/functions/v1/marketing-leads", (route) => {
+const LEADS_URL = "https://nqfjudwncistygsmcgrq.supabase.co/functions/v1/marketing-leads";
+
+function mockLeads(page, status, body, onRequest) {
+  return page.route("**/functions/v1/marketing-leads", async (route) => {
     if (route.request().method() !== "POST") {
-      route.continue();
+      await route.continue();
       return;
     }
-    route.fulfill({
+    const wait = onRequest ? onRequest(route.request()) : null;
+    if (wait) await wait;
+    await route.fulfill({
       status,
       contentType: "application/json",
       body: JSON.stringify(body),
     });
   });
-  await form.locator('button[type="submit"]').click();
 }
 
-test("demo and waitlist forms show success and error against a mock", async ({ page }) => {
+test("demo and waitlist forms post the contract and show success, errors, and validation", async ({ page }) => {
   await page.goto("/");
   const demo = page.locator('form[data-kind="school_demo"]');
-  if ((await demo.count()) === 0) {
-    test.skip(true, "S04 has not added the demo and waitlist forms yet");
-  }
+  await expect(demo).toHaveCount(1);
+  await expect(demo).toHaveAttribute("data-endpoint", LEADS_URL);
+
+  let calls = 0;
+  await mockLeads(page, 200, { ok: true }, () => { calls += 1; });
   await demo.locator('input[name="name"]').fill("Jordan Lee");
   await demo.locator('input[name="organization"]').fill("Lee Driving School");
   await demo.locator('select[name="region"]').selectOption("TX");
-  await demo.locator('input[name="email"]').fill("owner@example.com");
-  await submitAndRead(page, demo, 200, { ok: true });
-  await expect(demo.locator("[data-form-status]")).toContainText(/received|thank|saved|sent/i);
+  await demo.locator('input[name="email"]').fill("not-an-email");
+  await demo.locator('input[name="phone"]').fill("555-0100");
+  await demo.locator('input[name="instructor_count"]').fill("4");
+  await demo.locator('button[type="submit"]').click();
+  await expect(demo.locator('[data-error-for="email"]')).toContainText(/email/i);
+  expect(calls).toBe(0);
   await page.unroute("**/functions/v1/marketing-leads");
 
-  await submitAndRead(page, demo, 500, { ok: false, error: "server_error" });
-  await expect(demo.locator("[data-form-status]")).toContainText(/try again|could not|error/i);
+  let demoRequest;
+  let releaseDemo;
+  const demoGate = new Promise((resolve) => { releaseDemo = resolve; });
+  await mockLeads(page, 200, { ok: true }, (request) => {
+    demoRequest = request;
+    return demoGate;
+  });
+  await demo.locator('input[name="email"]').fill("owner@example.com");
+  const demoSubmit = demo.locator('button[type="submit"]').click();
+  await expect(demo.locator('button[type="submit"]')).toBeDisabled();
+  releaseDemo();
+  await demoSubmit;
+  await expect(demo.locator("[data-form-status]")).toContainText(/received|thank|saved|sent/i);
+  expect(demoRequest.method()).toBe("POST");
+  expect(demoRequest.url()).toBe(LEADS_URL);
+  expect(demoRequest.headers()["content-type"]).toContain("application/json");
+  expect(demoRequest.headers().authorization).toBeUndefined();
+  expect(demoRequest.headers().apikey).toBeUndefined();
+  const demoBody = demoRequest.postDataJSON();
+  expect(demoBody).toEqual({
+    site: "licenselogger",
+    kind: "school_demo",
+    email: "owner@example.com",
+    name: "Jordan Lee",
+    organization: "Lee Driving School",
+    region: "TX",
+    phone: "555-0100",
+    details: { instructor_count: 4 },
+    notes: "",
+    source_url: page.url(),
+    company_website: "",
+  });
+  await expect(demo.locator('button[type="submit"]')).toBeEnabled();
+  await page.unroute("**/functions/v1/marketing-leads");
 
-  if (!familiesReady()) return;
+  await mockLeads(page, 500, { ok: false, error: "server_error" });
+  await demo.locator('button[type="submit"]').click();
+  await expect(demo.locator("[data-form-status]")).toContainText(/try again|could not|error/i);
+  await page.unroute("**/functions/v1/marketing-leads");
+
+  await mockLeads(page, 429, { ok: false, error: "rate_limited" });
+  await demo.locator('button[type="submit"]').click();
+  await expect(demo.locator("[data-form-status]")).toContainText(/please try again in a few minutes/i);
+  await page.unroute("**/functions/v1/marketing-leads");
+
   await page.goto("/families");
   const waitlist = page.locator('form[data-kind="student_waitlist"]');
   await expect(waitlist).toHaveCount(1);
-  await waitlist.locator('input[name="email"]').fill("student@example.com");
+  await expect(waitlist).toHaveAttribute("data-endpoint", LEADS_URL);
+
+  calls = 0;
+  await mockLeads(page, 200, { ok: true }, () => { calls += 1; });
+  await waitlist.locator('input[name="email"]').fill("not-an-email");
+  await waitlist.locator('button[type="submit"]').click();
+  await expect(waitlist.locator('[data-error-for="email"]')).toContainText(/email/i);
+  expect(calls).toBe(0);
   await page.unroute("**/functions/v1/marketing-leads");
-  await submitAndRead(page, waitlist, 200, { ok: true });
+
+  let waitlistBody;
+  await mockLeads(page, 200, { ok: true }, (request) => {
+    waitlistBody = request.postDataJSON();
+    expect(request.url()).toBe(LEADS_URL);
+  });
+  await waitlist.locator('input[name="email"]').fill("student@example.com");
+  await waitlist.locator('button[type="submit"]').click();
   await expect(waitlist.locator("[data-form-status]")).toContainText(/received|thank|saved|sent/i);
+  expect(waitlistBody).toEqual({
+    site: "licenselogger",
+    kind: "student_waitlist",
+    email: "student@example.com",
+    name: "",
+    organization: "",
+    region: "",
+    phone: "",
+    details: {},
+    notes: "",
+    source_url: page.url(),
+    company_website: "",
+  });
+  await page.unroute("**/functions/v1/marketing-leads");
+
+  await mockLeads(page, 500, { ok: false, error: "server_error" });
+  await waitlist.locator('button[type="submit"]').click();
+  await expect(waitlist.locator("[data-form-status]")).toContainText(/try again|could not|error/i);
+  await page.unroute("**/functions/v1/marketing-leads");
+
+  await mockLeads(page, 429, { ok: false, error: "rate_limited" });
+  await waitlist.locator('button[type="submit"]').click();
+  await expect(waitlist.locator("[data-form-status]")).toContainText(/please try again in a few minutes/i);
 });

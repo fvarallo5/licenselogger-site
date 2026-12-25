@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://nqfjudwncistygsmcgrq.supabase.co" />
   <title>Terms of Service — LicenseLogger</title>
   <meta name="description" content="Terms of Service for LicenseLogger, the driving-school hours app and desk operated by UltraForge LLC." />
   <meta name="theme-color" content="#006B3F" />
@@ -19,10 +20,10 @@
       <a class="brand" href="/">
         <img src="assets/brand/logo-on-light.svg" width="208" height="52" alt="LicenseLogger" />
       </a>
-      <nav class="foot" style="border:0;padding:0">
+      <nav class="foot legal-nav" aria-label="Header">
         <a href="/">Home</a>
         <a href="privacy.html">Privacy</a>
-        <a href="mailto:support.ultraforgellc@gmail.com">Support</a>
+        <a href="#contact">Support</a>
       </nav>
     </div>
   </header>
@@ -74,9 +75,20 @@
     </p>
 
     <h2>6. Contact</h2>
-    <p>
-      <a href="mailto:support.ultraforgellc@gmail.com">support.ultraforgellc@gmail.com</a>
-    </p>
+    <p>support@licenselogger.com</p>
   </article>
+
+  <footer id="contact">
+    <div class="container footer-bar">
+      <nav aria-label="Footer">
+        <a href="/families">For Families</a>
+        <a href="https://app.licenselogger.com">Sign In</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+        <a href="mailto:support@licenselogger.com">Contact</a>
+      </nav>
+      <p>© 2026 UltraForge LLC</p>
+    </div>
+  </footer>
 </body>
 </html>

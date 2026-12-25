@@ -2,9 +2,11 @@ const nav = document.getElementById("nav");
 const toggle = document.getElementById("navToggle");
 const links = document.getElementById("navLinks");
 
-window.addEventListener("scroll", () => {
-  nav.classList.toggle("scrolled", window.scrollY > 8);
-}, { passive: true });
+if (nav) {
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 8);
+  }, { passive: true });
+}
 
 if (toggle && links) {
   toggle.addEventListener("click", () => {
@@ -61,14 +63,23 @@ function renderState(state) {
   document.getElementById("stNote").textContent = plainSentence(state);
 }
 
+function stateOptions(states, selected) {
+  return states.map((s) => (
+    `<option value="${s.abbr}"${s.abbr === selected ? " selected" : ""}>${s.name}</option>`
+  )).join("");
+}
+
 async function loadStates() {
   const select = document.getElementById("stateSelect");
-  if (!select) return;
+  const regionSelects = document.querySelectorAll('select[name="region"]');
+  if (!select && regionSelects.length === 0) return;
   const res = await fetch("states.json");
   const states = await res.json();
-  select.innerHTML = states.map((s) => (
-    `<option value="${s.abbr}"${s.abbr === "TX" ? " selected" : ""}>${s.name}</option>`
-  )).join("");
+  regionSelects.forEach((region) => {
+    region.innerHTML = `<option value="">Choose a state</option>${stateOptions(states, "")}`;
+  });
+  if (!select) return;
+  select.innerHTML = stateOptions(states, "TX");
   const byAbbr = Object.fromEntries(states.map((s) => [s.abbr, s]));
   renderState(byAbbr.TX || states[0]);
   select.addEventListener("change", () => renderState(byAbbr[select.value]));
@@ -95,3 +106,151 @@ if (!reduceMotion && "IntersectionObserver" in window) {
     observer.observe(node);
   });
 }
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function formValue(form, name) {
+  const field = form.querySelector(`[name="${name}"]`);
+  return field ? field.value.trim() : "";
+}
+
+function showFieldErrors(form, errors) {
+  form.querySelectorAll("[data-error-for]").forEach((slot) => {
+    const name = slot.dataset.errorFor;
+    const message = errors[name] || "";
+    slot.textContent = message;
+    const field = form.querySelector(`[name="${name}"]`);
+    if (!field) return;
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    if (message) field.setAttribute("aria-describedby", slot.id);
+    else field.removeAttribute("aria-describedby");
+  });
+}
+
+function validateLead(form) {
+  const errors = {};
+  const email = formValue(form, "email");
+  if (!EMAIL_PATTERN.test(email)) errors.email = "Enter a valid email.";
+  if (form.dataset.kind !== "school_demo") return errors;
+  if (!formValue(form, "name")) errors.name = "Enter your name.";
+  if (!formValue(form, "organization")) errors.organization = "Enter the school name.";
+  if (!/^[A-Z]{2}$/.test(formValue(form, "region"))) errors.region = "Choose a state.";
+  const phone = formValue(form, "phone");
+  if (phone && !/^[\d\s().+-]{7,}$/.test(phone)) {
+    errors.phone = "Enter a phone number, or leave it blank.";
+  }
+  const count = formValue(form, "instructor_count");
+  if (count && !/^[1-9]\d*$/.test(count)) {
+    errors.instructor_count = "Enter a whole number of instructors, or leave it blank.";
+  }
+  return errors;
+}
+
+function leadPayload(form) {
+  const count = formValue(form, "instructor_count");
+  const details = {};
+  if (/^[1-9]\d*$/.test(count)) details.instructor_count = Number(count);
+  return {
+    site: "licenselogger",
+    kind: form.dataset.kind,
+    email: formValue(form, "email"),
+    name: formValue(form, "name"),
+    organization: formValue(form, "organization"),
+    region: formValue(form, "region"),
+    phone: formValue(form, "phone"),
+    details,
+    notes: "",
+    source_url: location.href,
+    company_website: formValue(form, "company_website"),
+  };
+}
+
+function setFormStatus(form, text, state) {
+  const status = form.querySelector("[data-form-status]");
+  if (!status) return;
+  status.textContent = text;
+  if (state) status.dataset.state = state;
+  else delete status.dataset.state;
+}
+
+function outcomeMessage(response, body) {
+  if (response.ok && body.ok !== false) {
+    return { state: "success", text: "Thanks. We received your request." };
+  }
+  if (response.status === 429 || body.error === "rate_limited") {
+    return { state: "error", text: "Please try again in a few minutes." };
+  }
+  if (response.status === 400 && Array.isArray(body.fields)) {
+    return { state: "error", text: "Check the fields below and try again.", fields: body.fields };
+  }
+  if (response.status === 403 || body.error === "forbidden_origin") {
+    return { state: "error", text: "We could not send that from this page." };
+  }
+  if (response.status === 413 || body.error === "too_large") {
+    return { state: "error", text: "That is too long. Please shorten it and try again." };
+  }
+  return { state: "error", text: "We could not save that. Please try again." };
+}
+
+const serverFieldCopy = {
+  email: "Enter a valid email.",
+  name: "Enter your name.",
+  organization: "Enter the school name.",
+  region: "Choose a state.",
+  phone: "Enter a phone number, or leave it blank.",
+  instructor_count: "Enter a whole number of instructors, or leave it blank.",
+};
+
+async function submitLead(form) {
+  if (form.dataset.sending === "true") return;
+  const errors = validateLead(form);
+  showFieldErrors(form, errors);
+  const fieldOrder = ["name", "organization", "region", "email", "phone", "instructor_count"];
+  const firstInvalid = fieldOrder.find((name) => errors[name]) || Object.keys(errors)[0];
+  if (firstInvalid) {
+    setFormStatus(form, "", "");
+    const field = form.querySelector(`[name="${firstInvalid}"]`);
+    if (field) field.focus();
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  const label = button ? button.textContent : "";
+  form.dataset.sending = "true";
+  if (button) button.disabled = true;
+  setFormStatus(form, "Sending.", "");
+
+  try {
+    const response = await fetch(form.dataset.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(leadPayload(form)),
+    });
+    let body = {};
+    try { body = await response.json(); } catch { body = {}; }
+    const outcome = outcomeMessage(response, body);
+    if (outcome.fields) {
+      const fieldErrors = {};
+      outcome.fields.forEach((name) => {
+        if (serverFieldCopy[name]) fieldErrors[name] = serverFieldCopy[name];
+      });
+      showFieldErrors(form, fieldErrors);
+    }
+    setFormStatus(form, outcome.text, outcome.state);
+  } catch {
+    setFormStatus(form, "We could not save that. Please try again.", "error");
+  } finally {
+    form.dataset.sending = "false";
+    if (button) {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  }
+}
+
+document.querySelectorAll("form[data-endpoint]").forEach((form) => {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitLead(form);
+  });
+});
