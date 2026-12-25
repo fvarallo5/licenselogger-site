@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LicenseLogger — Hours the DMV can trust. A desk the school can run.</title>
-  <meta name="description" content="Driving-school hours on the student phone, Board and Plan in the office, and a parent portal on the same record. 50-state GDL, 15 mph honesty gate, seats and lesson packages." />
+  <title>LicenseLogger: Driving School Software with Every Student's Hours on One Record</title>
+  <meta name="description" content="You'll know who is ready for the road test without chasing paper logs." />
   <meta name="theme-color" content="#006B3F" />
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/brand/icon-32.png" type="image/png" sizes="32x32" />
@@ -14,14 +14,14 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://licenselogger.com/" />
-  <meta property="og:title" content="LicenseLogger — Hours the DMV can trust. A desk the school can run." />
-  <meta property="og:description" content="Auto GPS practice hours, a school office, and a parent portal on one student record." />
+  <meta property="og:title" content="LicenseLogger: Driving School Software with Every Student's Hours on One Record" />
+  <meta property="og:description" content="You'll know who is ready for the road test without chasing paper logs." />
   <meta property="og:image" content="https://licenselogger.com/assets/og.png" />
   <meta property="og:site_name" content="LicenseLogger" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LicenseLogger — Driving school hours" />
-  <meta name="twitter:description" content="GPS hours on the phone. Board, Plan, and Pay in the office." />
+  <meta name="twitter:title" content="LicenseLogger: Driving School Software with Every Student's Hours on One Record" />
+  <meta name="twitter:description" content="You'll know who is ready for the road test without chasing paper logs." />
   <meta name="twitter:image" content="https://licenselogger.com/assets/og.png" />
 
   <link rel="stylesheet" href="site.css" />
@@ -33,84 +33,89 @@
         <img src="assets/brand/logo-on-light.svg" width="208" height="52" alt="LicenseLogger" />
       </a>
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" id="navToggle">Menu</button>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#schools">Schools</a></li>
-        <li><a href="#families">Families</a></li>
-        <li><a href="https://app.licenselogger.com" class="nav-cta">Preview the desk</a></li>
-      </ul>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <ul>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#desk">The Desk</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="families.html">For Families</a></li>
+          <li class="nav-in-menu"><a href="https://app.licenselogger.com">Sign In</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-signin" href="https://app.licenselogger.com">Sign In</a>
+        <a class="btn btn-primary" href="#demo">Book a demo</a>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero reveal">
-      <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">For driving schools</div>
-          <h1>Hours the DMV can trust.<br /><em>A desk the school can run.</em></h1>
-          <p class="hero-lead">
-            Auto GPS on the student phone. Board, Plan, and Pay in the office.
-            The parent sees the same hours in the portal — one student record, not three apps taped together.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://app.licenselogger.com">Preview the desk</a>
-            <a class="btn btn-secondary" href="mailto:support.ultraforgellc@gmail.com?subject=LicenseLogger%20school%20demo">Book a school demo</a>
+      <div class="container hero-copy">
+        <p class="eyebrow">Software for Driving Schools</p>
+        <h1>Every Lesson, Every Practice Drive, Every Signature. One Record per Student.</h1>
+        <p class="subtitle">Your Schedule, Cars and Invoices on One Desk, with Every Student's Hours Checked Against Your State's Rules</p>
+        <p class="hero-lead">You'll know who is ready for the road test without chasing paper logs.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Book a 20-minute demo</a>
+          <a class="btn btn-secondary" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Hour rules for all 50 states and DC · Works on a phone, tablet or desk computer</p>
+      </div>
+
+      <!-- S05: swap the drawn Today card for the real Today screenshot. Keep this picture as the small-screen fallback. -->
+      <div class="container hero-picture" data-hero-picture aria-hidden="true">
+        <div class="hero-today" data-hero-part data-shot-slot="hero-today">
+          <div class="today-bar">
+            <img src="assets/brand/icon.svg" width="26" height="26" alt="" />
+            <span class="today-school">Green Light Driving</span>
+            <span class="today-date">Thu, Dec 17</span>
           </div>
-          <p class="note">The live desk is a sample school (Green Light Driving). There is no login yet.</p>
-          <div class="hero-meta">
-            <span><strong>50-state</strong> GDL catalog</span>
-            <span><strong>15 mph</strong> honesty gate</span>
-            <span><strong>Request</strong> a slot — the desk accepts</span>
+          <div class="today-body">
+            <div class="today-head">
+              <p class="today-title">Today</p>
+              <span>8 lessons · 3 need you</span>
+            </div>
+            <div class="today-counts">
+              <div><span>Lessons today</span><b>8</b></div>
+              <div><span>Waiting on you</span><b class="count-hot">3</b></div>
+              <div><span>Waiting on family</span><b>5</b></div>
+            </div>
+            <p class="today-kicker">Needs Attention</p>
+            <div class="today-row">
+              <span>Maya R. has 2 lesson drives to sign</span>
+              <span class="chip-fill">Sign</span>
+            </div>
+            <div class="today-row">
+              <span>Noah P. asked for Sat 10:00, meet at lot</span>
+              <span class="chip-fill">Accept</span>
+            </div>
+            <div class="today-row">
+              <span>Silver Corolla inspection due in 9 days</span>
+              <span class="chip-line">Open</span>
+            </div>
           </div>
         </div>
 
-        <div class="stage" aria-hidden="true">
-          <div class="laptop">
-            <div class="laptop-bar"><i></i><i></i><i></i></div>
-            <div class="laptop-screen">
-              <div class="pulse-card">
-                <div class="pulse-top">
-                  <div class="kicker">Teaching now</div>
-                  <div class="pulse-time">9:20 AM</div>
-                </div>
-                <h3>Maya</h3>
-                <p>9:00–10:00 · Jordan · pickup · Red Civic</p>
-              </div>
-              <div class="mini-row">
-                <div class="mini"><span>Cars out</span><b>Red Civic</b></div>
-                <div class="mini"><span>Inbox</span><b>2 in</b></div>
-              </div>
-              <div class="req" id="reqChip">
-                <span>Noah · Sat 10:00 · lot</span>
-                <span id="acceptBtn">Accept</span>
-              </div>
+        <div class="hero-phone" data-hero-part>
+          <div class="phone-screen">
+            <div class="phone-head">
+              <span>Maya's hours</span>
+              <span class="chip-line">Texas</span>
             </div>
-          </div>
-          <div class="phone">
-            <div class="phone-notch"></div>
-            <div class="phone-screen">
-              <div class="ph-bar">
-                <span>LicenseLogger</span>
-                <span class="ph-pill">Ready</span>
-              </div>
-              <div class="arc-wrap">
-                <svg viewBox="0 0 120 120">
-                  <circle cx="60" cy="60" r="48" fill="none" stroke="var(--line)" stroke-width="10" />
-                  <circle cx="60" cy="60" r="48" fill="none" stroke="var(--brand)" stroke-width="10"
-                    stroke-linecap="round" stroke-dasharray="75 226" transform="rotate(-90 60 60)" />
-                  <circle cx="60" cy="60" r="36" fill="none" stroke="var(--brand-hover)" stroke-width="7"
-                    stroke-linecap="round" stroke-dasharray="68 158" transform="rotate(-90 60 60)" />
-                </svg>
-                <div class="arc-label">12.4h<small>of 50 · 3 night</small></div>
-              </div>
-              <div class="ph-check">
-                <ul>
-                  <li>Age 16 <span class="done">done</span></li>
-                  <li>Permit hold <span class="done">done</span></li>
-                  <li>Practice hours <span>12.4 / 50</span></li>
-                  <li>Test-ready <span>3/7</span></li>
-                </ul>
-              </div>
+            <div class="bar-block">
+              <div class="bar-label"><span>Practice</span><b>21 of 30 h</b></div>
+              <div class="bar"><span style="width: 70%"></span></div>
+            </div>
+            <div class="bar-block">
+              <div class="bar-label"><span>Night</span><b>6 of 10 h</b></div>
+              <div class="bar"><span class="bar-night" style="width: 60%"></span></div>
+            </div>
+            <p class="phone-left">9 practice hours still needed</p>
+            <div class="phone-drive">
+              <span>Sat practice drive · 48 min · 21 mi</span>
+              <span>Parallel parking, lane changes</span>
+              <span class="signed">Signed by parent ✓</span>
             </div>
           </div>
         </div>
@@ -119,221 +124,218 @@
 
     <section class="reveal">
       <div class="container">
-        <p class="section-kicker">The split everyone lives with</p>
-        <h2>Paper in the glovebox. Software that never sees practice.</h2>
-        <p class="lede">Family hour apps stop at a PDF. School office tools stop at the calendar. LicenseLogger is one student: practice GPS, school lessons, the state checklist, and the package they bought.</p>
-        <div class="split">
+        <div class="section-intro">
+          <h2>Today a Student's Hours Live in Three Places</h2>
+          <p class="subtitle">Your Lessons, Their Practice and the State's Checklist Never Meet</p>
+          <p class="lede">LicenseLogger puts all three on the same student.</p>
+        </div>
+        <div class="card-grid">
           <article class="card lift">
-            <h3>Family logs</h3>
-            <p>Start/stop, night hours, a sheet for the DMV. No Board, no cars, no tuition, no instructor day.</p>
+            <h3>Paper Logs Get Lost</h3>
+            <p>Parents fill them in from memory the night before the road test. You can't check a single drive.</p>
           </article>
           <article class="card lift">
-            <h3>School office SaaS</h3>
-            <p>Roster and billing. The 40 hours of weekend practice never land on the same record as Saturday’s lesson.</p>
+            <h3>Family Apps Stop at a PDF</h3>
+            <p>They track the family's practice, but your school never sees it until a printout shows up.</p>
+          </article>
+          <article class="card lift">
+            <h3>Office Tools Stop at the Calendar</h3>
+            <p>They book lessons and send invoices, but know nothing about the 40 hours of practice in between.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="features" class="reveal">
+    <section class="reveal" id="how">
       <div class="container">
-        <p class="section-kicker">How it fits</p>
-        <h2>Three seats. One record.</h2>
-        <p class="lede">The teen drives. The parent pays and watches hours. The school runs the day.</p>
-        <div class="trio">
-          <article class="seat lift">
-            <div class="num">01 · Phone</div>
-            <h3>Student</h3>
-            <p>Start drive / End drive. Practice vs instruction. Auto-track with a vehicle gate. Routes on the map. Hours and the test-ready list.</p>
-          </article>
-          <article class="seat lift">
-            <div class="num">02 · Portal</div>
-            <h3>Parent / payer</h3>
-            <p>Home, lessons, hours, billing. Request a slot. Sibling switcher. They never write the school calendar.</p>
-          </article>
-          <article class="seat lift">
-            <div class="num">03 · Desk</div>
-            <h3>School</h3>
-            <p>Board, Plan, Students, Pay, People. Accept or decline requests. Dual-control cars. Packages and invoices.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <div class="container">
-        <div class="honesty">
-          <div>
-            <p class="section-kicker">Honesty gate</p>
-            <h2>Sitting in a parking lot does not count.</h2>
-            <p class="lede">Permit hours are the lesser of wall-clock time and miles at 15 mph. A trip under 0.5 miles is discarded: Trip Too Short To Save.</p>
-            <p class="honesty-stat"><span>15</span> mph</p>
+        <div class="chalk-frame">
+          <div class="chalk-intro">
+            <h2>How It Works</h2>
+            <p class="chalk-sub">Three Steps from the First Drive to the Road Test</p>
           </div>
-          <ul>
-            <li>Vehicle-aware GPS on iOS (Motion &amp; Fitness). Android is GPS-only.</li>
-            <li>Night hours use a 6pm–6am window, shown as their own ring.</li>
-            <li>Practice traces and instruction traces stay separate on the map.</li>
-            <li>The hours report is a log for the school and the family — not a DMV filing.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <div class="container">
-        <p class="section-kicker">State catalog</p>
-        <h2>Your state’s list, not a generic 50 hours.</h2>
-        <p class="lede">Hour goals, night hours, permit hold, and a test-ready checklist compiled from state DMV / IIHS sources (Oct 17, 2026). Rules change — confirm with the DMV before you apply.</p>
-        <div class="state-panel">
-          <div>
-            <label for="stateSelect">State</label>
-            <select id="stateSelect"></select>
-            <div class="state-stats">
-              <div class="stat"><b id="stPractice">30</b><span>practice hours</span></div>
-              <div class="stat"><b id="stNight">10</b><span>night hours</span></div>
-              <div class="stat"><b id="stHold">180</b><span>permit hold (days)</span></div>
-              <div class="stat"><b id="stEd">Yes</b><span>driver ed required</span></div>
-            </div>
-            <p class="note" id="stHoldNote"></p>
-          </div>
-          <div>
-            <p class="section-kicker" style="margin-top:0">Test-ready</p>
-            <ul class="check-list" id="stCheck"></ul>
-            <div class="arc-big" aria-hidden="true">
-              <svg viewBox="0 0 220 220">
-                <circle cx="110" cy="110" r="88" fill="none" stroke="var(--line)" stroke-width="16" />
-                <circle id="arcPractice" cx="110" cy="110" r="88" fill="none" stroke="var(--brand)" stroke-width="16"
-                  stroke-linecap="round" stroke-dasharray="138 415" transform="rotate(-90 110 110)" />
-                <circle id="arcNight" cx="110" cy="110" r="66" fill="none" stroke="var(--brand-hover)" stroke-width="12"
-                  stroke-linecap="round" stroke-dasharray="124 290" transform="rotate(-90 110 110)" />
-              </svg>
-              <div class="arc-label">Maya<small>TX sample · 12.4 / 50</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal">
-      <div class="container">
-        <p class="section-kicker">School day</p>
-        <h2>A Board, not a calendar widget.</h2>
-        <p class="lede">Who is teaching whom, which dual-control car, the next two hours, and a reservation inbox. Parents request. The desk accepts or declines.</p>
-        <div class="map-strip" aria-hidden="true">
-          <svg viewBox="0 0 800 140" preserveAspectRatio="none">
-            <path d="M20 90 C 120 90, 140 40, 240 50 S 360 110, 460 70 S 620 30, 780 55" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M40 110 C 160 100, 200 80, 300 85 S 500 120, 640 95" fill="none" stroke="var(--brand-hover)" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8"/>
+          <svg class="chalk-route" aria-hidden="true" viewBox="0 0 900 70">
+            <path d="M20 45 C 160 10, 260 65, 450 38 S 740 12, 880 40" fill="none" stroke="#F4F7F1" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round" opacity=".8"></path>
+            <g transform="translate(838 18)" fill="none" stroke="#F4F7F1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M2 22h40v-9l-7-9H14l-8 9H2z"></path>
+              <circle cx="12" cy="24" r="5"></circle>
+              <circle cx="33" cy="24" r="5"></circle>
+            </g>
+            <g fill="none" stroke="#F4F7F1" stroke-width="2.5" stroke-linecap="round">
+              <path d="M14 30 l12 12 M26 30 l-12 12" opacity=".7"></path>
+            </g>
           </svg>
+          <div class="chalk-steps">
+            <article>
+              <div class="chalk-num" aria-hidden="true">1</div>
+              <h3>The Student Drives</h3>
+              <p>The student app logs each drive with GPS: time, miles and route. At the end, tap the skills you practiced.</p>
+            </article>
+            <article>
+              <div class="chalk-num" aria-hidden="true">2</div>
+              <h3>The Right Adult Signs</h3>
+              <p>Parents sign practice drives on their phone or the family page. Instructors sign lesson drives from the desk.</p>
+            </article>
+            <article>
+              <div class="chalk-num" aria-hidden="true">3</div>
+              <h3>You See Who's Ready</h3>
+              <p>Every student's hours show against your state's rules, with what's still needed in plain words, and a log you can print.</p>
+            </article>
+          </div>
+          <div class="chalk-tray" aria-hidden="true">
+            <span class="chalk-stick cream"></span>
+            <span class="chalk-stick yellow"></span>
+          </div>
         </div>
-        <div class="trio" style="margin-top:1rem">
+      </div>
+    </section>
+
+    <section class="reveal" id="desk">
+      <div class="container">
+        <div class="section-intro">
+          <h2>One Desk for the Whole School Day</h2>
+          <p class="subtitle">Owners, Front Desk and Instructors Each See What They Need</p>
+        </div>
+        <div class="card-grid desk-grid">
           <article class="card lift">
-            <h3>Board</h3>
-            <p>Teaching now, cars out, no-shows, Accept / Decline. The day’s pulse.</p>
+            <svg aria-hidden="true" width="96" height="72" viewBox="0 0 96 72"><rect x="45" y="30" width="6" height="42" fill="#8A958F"></rect><rect x="4" y="6" width="88" height="30" rx="5" fill="#006B3F"></rect><rect x="8" y="10" width="80" height="22" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><text x="48" y="27" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF" letter-spacing="1">TODAY</text></svg>
+            <h3>Today</h3>
+            <p>What needs you right now: drives to sign, lesson requests, cars due for inspection, invoices past due.</p>
+            <div class="shot-slot" data-shot-slot="today"></div>
           </article>
           <article class="card lift">
-            <h3>Plan</h3>
-            <p>Month calendar and a day map. Instructor slots, travel buffers, weather makeups.</p>
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="36,3 69,36 36,69 3,36" fill="#F6C21C" stroke="#0F1B17" stroke-width="3" stroke-linejoin="round"></polygon><circle cx="36" cy="36" r="14" fill="none" stroke="#0F1B17" stroke-width="3.5"></circle><path d="M36 28v9l6 4" fill="none" stroke="#0F1B17" stroke-width="3.5" stroke-linecap="round"></path></svg>
+            <h3>Schedule</h3>
+            <p>Lessons by instructor and car, with pickup or meet-at-lot. Families request a time and you accept with one tap.</p>
+            <div class="shot-slot" data-shot-slot="schedule"></div>
           </article>
           <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="36,3 68,27 68,69 4,69 4,27" fill="#C8DC2B" stroke="#0F1B17" stroke-width="3" stroke-linejoin="round"></polygon><circle cx="27" cy="33" r="5" fill="#0F1B17"></circle><circle cx="46" cy="36" r="4.5" fill="#0F1B17"></circle><path d="M27 39v13M27 44l-7 5M27 44l7 4M27 52l-5 10M27 52l5 10M46 41v11M46 45l-6 4M46 45l6 3M46 52l-4 9M46 52l4 9" stroke="#0F1B17" stroke-width="3.5" stroke-linecap="round"></path></svg>
             <h3>Students</h3>
-            <p>Roster, package left, practice and night bars, test-ready n/N, next lesson.</p>
+            <p>Every student's progress toward the state's hours, the skills they've practiced and their next lesson.</p>
+            <div class="shot-slot" data-shot-slot="students"></div>
           </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="21,2 51,2 70,21 70,51 51,70 21,70 2,51 2,21" fill="#C8102E"></polygon><polygon points="23,7 49,7 65,23 65,49 49,65 23,65 7,49 7,23" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polygon><text x="36" y="42" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF" letter-spacing=".5">SIGN</text></svg>
+            <h3>Sign-Offs</h3>
+            <p>Lesson drives waiting for an instructor and practice drives waiting for a parent, in one queue.</p>
+            <div class="shot-slot" data-shot-slot="sign-offs"></div>
+          </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><path d="M8 6h56c0 30-6 48-28 62C14 54 8 36 8 6z" fill="#006B3F"></path><path d="M13 11h46c-1 25-6 39-23 51C19 50 14 36 13 11z" fill="none" stroke="#FFFFFF" stroke-width="2.5"></path><text x="36" y="45" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF">$</text></svg>
+            <h3>Money</h3>
+            <p>Lesson packages, invoices, payments, and instructor pay by period.</p>
+            <div class="shot-slot" data-shot-slot="money"></div>
+          </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="104" height="72" viewBox="0 0 104 72"><rect x="21" y="34" width="5" height="38" fill="#8A958F"></rect><rect x="4" y="2" width="40" height="40" rx="5" fill="#1D5FAF"></rect><rect x="8" y="6" width="32" height="32" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><text x="24" y="33" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">P</text><path d="M74 8h8l12 56H62z" fill="#F26B1D"></path><path d="M71 22h14l2.6 12H68.4zM67.3 40h21.4l2.5 12H64.8z" fill="#FFFFFF"></path><rect x="56" y="62" width="44" height="8" rx="2" fill="#F26B1D"></rect></svg>
+            <h3>Cars &amp; Lots</h3>
+            <p>Dual-control cars with inspection and registration dates, and the lots where lessons meet.</p>
+            <div class="shot-slot" data-shot-slot="cars-lots"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="states">
+      <div class="container state-wrap">
+        <div class="section-intro">
+          <h2>Your State's Rules, Not a Generic 50 Hours</h2>
+          <p class="subtitle">Practice Hours, Night Hours and Permit Time for Each Student's State</p>
+          <p class="lede state-disclaimer">State rules change. Confirm with your state's licensing agency before a road test.</p>
+          <div class="state-picker">
+            <label for="stateSelect">State</label>
+            <select id="stateSelect">
+              <option value="TX" selected>Texas</option>
+            </select>
+          </div>
+        </div>
+        <div class="state-card">
+          <h3 id="stName">Texas</h3>
+          <div class="state-stats">
+            <div><b id="stPractice">30</b><span>practice hours</span></div>
+            <div><b id="stNight">10</b><span>of them at night</span></div>
+            <div><b id="stHold">6</b><span id="stHoldLabel">months on a permit</span></div>
+          </div>
+          <p class="lede" id="stNote">Texas lists 30 practice hours, 10 night hours, and 6 months on a permit, and driver education is listed as required.</p>
         </div>
       </div>
     </section>
 
     <section class="reveal">
       <div class="container">
-        <p class="section-kicker">Portal</p>
-        <h2>The payer gets a home of their own.</h2>
-        <p class="lede">A parent of a teen, or an adult student buying their own package. Customer language. Their students only. Same host as the desk, second shell: <a href="https://app.licenselogger.com/portal">app.licenselogger.com/portal</a>.</p>
-        <div class="split">
-          <article class="card lift">
-            <h3>What they see</h3>
-            <p>Next lesson, hours toward the state goal, checklist, invoices, a slot request. Sibling switcher when two kids are in the school.</p>
-          </article>
-          <article class="card lift">
-            <h3>What they don’t</h3>
-            <p>The instructor roster, other families, Pay books, or the ability to overwrite the calendar. Request in, accept out.</p>
-          </article>
+        <div class="hour-band">
+          <div class="section-intro">
+            <h2>Every Hour Has a Drive Behind It</h2>
+            <p class="subtitle">Time, Miles, Skills and Signature on Every Drive</p>
+            <p class="lede">Every minute behind the wheel counts, parking practice included. Each drive keeps its time, miles, route, the skills practiced and who signed it.</p>
+          </div>
+          <div class="hour-grid">
+            <p>Night minutes count from 6 pm to 6 am, or the window your school sets.</p>
+            <p>Practice drives and lessons stay separate, on the map and in the totals.</p>
+            <p>Skills are picked in a tap at the end of each drive, so you see what each student has practiced.</p>
+            <p>The hours log is a record for your school and the family. It isn't a state filing.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="schools" class="reveal">
-      <div class="container audience">
-        <article class="card lift">
-          <p class="section-kicker">For schools</p>
-          <h3>Seats and lesson packages</h3>
-          <p>Price the office, not a $3.99 consumer plan. Owner, front desk, and instructor seats. Packages draw hours when you accept the lesson (default).</p>
-          <ul>
-            <li>Board for the day, Plan for the week</li>
-            <li>Dual-control cars on the timeline</li>
-            <li>CSV first; card pay and QBO later</li>
-          </ul>
-          <a class="btn btn-primary" href="https://app.licenselogger.com">Preview the desk</a>
-        </article>
-        <article class="card lift" id="families">
-          <p class="section-kicker">For families</p>
-          <h3>The phone that actually logs the drive</h3>
-          <p>Permit practice with a licensed adult. Instruction is a second kind of drive, not the default. Join a school with a code when they use LicenseLogger.</p>
-          <ul>
-            <li>Start / End, or auto-track</li>
-            <li>Night ring and test-ready list</li>
-            <li>Student app waitlist — TestFlight is not public yet</li>
-          </ul>
-          <a class="btn btn-secondary" href="mailto:support.ultraforgellc@gmail.com?subject=LicenseLogger%20student%20app%20waitlist">Join the student waitlist</a>
+    <!-- pricing: replace with plan cards when D2 is set -->
+    <section class="reveal pricing" id="pricing">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Priced for a School, Not per Download</h2>
+          <p class="subtitle">Families and Students Never Pay</p>
+          <p class="lede">Your school pays for the staff who use the desk.</p>
+        </div>
+        <article class="price-card lift">
+          <svg aria-hidden="true" width="64" height="72" viewBox="0 0 64 72"><path d="M26 4h12l16 58H10z" fill="#F26B1D"></path><path d="M22.4 20h19.2l3.4 12H19zM17.6 38h28.8l3.4 12H14.2z" fill="#FFFFFF"></path><rect x="2" y="60" width="60" height="10" rx="2" fill="#F26B1D"></rect></svg>
+          <h3>Pricing Coming Soon</h3>
+          <p>We're finishing our school plans. Book a demo and we'll walk you through pricing for your school.</p>
+          <a class="btn btn-primary" href="#demo">Book a demo</a>
         </article>
       </div>
     </section>
 
     <section class="faq reveal">
       <div class="container">
-        <h2>Questions</h2>
-        <details class="lift" open>
-          <summary>Is the live desk a real school?</summary>
-          <p>No. app.licenselogger.com is a sample week for Green Light Driving (Austin) so you can click Board, Plan, Students, and the portal. There is no account and no live student data.</p>
+        <h2>Common Questions</h2>
+        <details class="lift">
+          <summary>Does This Replace My State's Driving Log?</summary>
+          <p>No. It keeps the record and prints a log, but each state has its own form and rules. Confirm with your state's licensing agency what it accepts.</p>
         </details>
         <details class="lift">
-          <summary>Does this replace a DMV log?</summary>
-          <p>It is a driving-hours record for the family and the school. It is not a DMV filing and not a certificate of completion. Confirm your state’s form with the DMV.</p>
+          <summary>Do Families Need to Pay or Sign Up on Their Own?</summary>
+          <p>No. You invite them from the student's page. They sign in to the family page to see hours, sign drives and request lessons.</p>
         </details>
         <details class="lift">
-          <summary>How do hours count?</summary>
-          <p>Credit is the lesser of elapsed clock time and distance at 15 miles per hour. Trips under 0.5 miles are discarded. Night uses a 6pm–6am window unless the school sets another.</p>
-        </details>
-        <details class="lift">
-          <summary>Who is this for if the student is 16?</summary>
-          <p>The student uses the phone. The parent or guardian is the customer login. Age rating and privacy terms cover 13–17 student data. Under 13 is not a seat.</p>
-        </details>
-        <details class="lift">
-          <summary>Is there an App Store listing?</summary>
-          <p>The store name LicenseLogger is reserved. The student app is not in TestFlight for the public yet. Schools can preview the desk today and write us for a demo.</p>
+          <summary>What Happens to Student Data?</summary>
+          <p>Each school sees only its own students, and families see only their own children. Read the <a href="privacy.html">privacy policy</a>.</p>
         </details>
       </div>
     </section>
 
-    <section class="close reveal">
+    <section class="close reveal" id="demo">
       <div class="container">
-        <h2>See the school day on a sample Board.</h2>
-        <p class="lede">Click around. Nothing is billed. When you want it for your lot, book a demo.</p>
-        <div class="close-actions" style="justify-content:center">
-          <a class="btn btn-primary" href="https://app.licenselogger.com">Preview the desk</a>
-          <a class="btn btn-secondary" href="mailto:support.ultraforgellc@gmail.com?subject=LicenseLogger%20school%20demo">Book a school demo</a>
+        <img src="assets/brand/logo-on-green.svg" width="288" height="72" alt="LicenseLogger" />
+        <h2>See Your School Day on LicenseLogger</h2>
+        <p class="subtitle">A 20-Minute Video Call with Your Own State's Rules</p>
+        <div class="close-actions">
+          <a class="btn btn-on-green" href="#demo">Book a demo</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container foot">
-      <div>© 2026 UltraForge LLC · LicenseLogger</div>
-      <nav>
-        <a href="https://app.licenselogger.com">Desk preview</a>
+    <div class="container footer-bar">
+      <nav aria-label="Footer">
+        <a href="families.html">For Families</a>
+        <a href="https://app.licenselogger.com">Sign In</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-        <a href="mailto:support.ultraforgellc@gmail.com">Support</a>
+        <a href="mailto:support@licenselogger.com">Contact</a>
       </nav>
+      <p>© 2026 UltraForge LLC</p>
     </div>
   </footer>
   <script src="site.js"></script>

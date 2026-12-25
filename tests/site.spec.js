@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { test, expect } from "@playwright/test";
 import { contentPages, familiesReady } from "../scripts/pages.mjs";
 
@@ -62,6 +63,33 @@ function boxesOverlap(a, b) {
   const height = Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y);
   return width > 1 && height > 1;
 }
+
+test("hero headline, lead, and demo button sit in the first screen at 390", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  async function bottom(locator) {
+    const box = await locator.boundingBox();
+    expect(box, locator.toString()).toBeTruthy();
+    return box.y + box.height;
+  }
+  expect(await bottom(page.locator("h1"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.locator(".hero-lead"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.locator(".hero-actions .btn-primary"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.getByRole("link", { name: "Book a demo", exact: true }).first())).toBeLessThanOrEqual(844);
+});
+
+test("privacy and terms omit the speed rule and banned product words", () => {
+  const banned = /mph|honesty|board|plan|portal|seat|DMV/i;
+  const distanceRule = /miles per hour|0\.5 miles/i;
+  for (const file of ["privacy.html", "terms.html"]) {
+    const html = fs.readFileSync(file, "utf8");
+    expect(html, file).not.toMatch(banned);
+    expect(html, file).not.toMatch(distanceRule);
+  }
+  const terms = fs.readFileSync("terms.html", "utf8");
+  expect(terms).toContain("your state's licensing agency");
+  expect(terms).toMatch(/every minute behind the wheel counts/i);
+});
 
 test("hero picture has no overlap at 1024, 1280, and 1440", async ({ page }) => {
   await page.goto("/");
