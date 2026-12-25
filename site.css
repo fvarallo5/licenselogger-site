@@ -314,7 +314,7 @@ h1 em {
   font-size: 0.78rem;
 }
 .req span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.req button {
+.req #acceptBtn {
   border: 0;
   background: var(--success);
   color: #fff;
@@ -330,7 +330,7 @@ h1 em {
   background: var(--success-soft);
   border-color: color-mix(in oklab, var(--success) 30%, var(--border));
 }
-.req.booked button { background: var(--navy); }
+.req.booked #acceptBtn { background: var(--navy); }
 
 .phone {
   position: absolute;
@@ -355,8 +355,8 @@ h1 em {
 }
 .ph-bar { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; font-weight: 650; }
 .ph-pill {
-  background: var(--success-soft);
-  color: var(--success);
+  background: var(--success);
+  color: #fff;
   border-radius: 999px;
   padding: 0.12rem 0.45rem;
   font-size: 0.65rem;
@@ -392,6 +392,7 @@ h2 {
   line-height: 1.15;
 }
 .lede { color: var(--muted); max-width: 40rem; margin: 0 0 1.75rem; }
+.lede a { text-decoration: underline; text-underline-offset: 0.15em; }
 
 .split {
   display: grid;
