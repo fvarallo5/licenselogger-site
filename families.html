@@ -3,30 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For Families — LicenseLogger</title>
-  <meta name="description" content="A short page for parents and students is on the way. Schools book a demo from the home page." />
+  <title>LicenseLogger for Families: Sign In with Your School's Invite</title>
+  <meta name="description" content="Your driving school uses LicenseLogger. Sign in with your invite to see hours, sign practice drives, and request lessons." />
   <meta name="theme-color" content="#006B3F" />
   <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="assets/brand/icon-32.png" type="image/png" sizes="32x32" />
   <link rel="apple-touch-icon" href="assets/brand/icon-180.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <link rel="canonical" href="https://licenselogger.com/families.html" />
+  <link rel="canonical" href="https://licenselogger.com/families" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://licenselogger.com/families" />
+  <meta property="og:title" content="LicenseLogger for Families: Sign In with Your School's Invite" />
+  <meta property="og:description" content="Your driving school uses LicenseLogger. Sign in with your invite to see hours, sign practice drives, and request lessons." />
+  <meta property="og:image" content="https://licenselogger.com/assets/og.png" />
+  <meta property="og:site_name" content="LicenseLogger" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LicenseLogger for Families: Sign In with Your School's Invite" />
+  <meta name="twitter:description" content="Your driving school uses LicenseLogger. Sign in with your invite to see hours, sign practice drives, and request lessons." />
+  <meta name="twitter:image" content="https://licenselogger.com/assets/og.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "LicenseLogger",
+    "url": "https://licenselogger.com/",
+    "logo": "https://licenselogger.com/assets/brand/logo-on-light.png",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "UltraForge LLC"
+    }
+  }
+  </script>
+
   <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-  <header class="nav">
+  <header class="nav" id="nav">
     <div class="container nav-inner">
       <a class="brand" href="/">
         <img src="assets/brand/logo-on-light.svg" width="208" height="52" alt="LicenseLogger" />
       </a>
-      <a class="btn btn-primary" href="/">Back to the school page</a>
+      <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" id="navToggle">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <ul>
+          <li><a href="/#how">How It Works</a></li>
+          <li><a href="/#desk">The Desk</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/families" aria-current="page">For Families</a></li>
+          <li class="nav-in-menu"><a href="https://app.licenselogger.com">Sign In</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-signin" href="https://app.licenselogger.com">Sign In</a>
+        <a class="btn btn-primary" href="/#demo">Book a demo</a>
+      </div>
     </div>
   </header>
+
   <main>
-    <article class="legal">
-      <h1>For Families</h1>
-      <p>Parents and students will get their own page here. Until then, ask your driving school about LicenseLogger, or go back to the school page.</p>
-    </article>
+    <section class="hero reveal">
+      <div class="container hero-copy">
+        <p class="eyebrow">For Families</p>
+        <h1>Your Driving School Uses LicenseLogger. Here's What That Means for You.</h1>
+        <p class="subtitle">Families and Students Never Pay</p>
+        <p class="hero-lead">Sign in with the invite from your school to see hours, sign practice drives, and ask for lessons. You only see your own family.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://app.licenselogger.com/family">Sign in with your invite</a>
+          <a class="btn btn-secondary" href="#no-invite">I don't have an invite</a>
+        </div>
+        <p class="hero-note">Your school sends the invite. You don't set up a school account yourself.</p>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <div class="container">
+        <div class="section-intro">
+          <h2>On the Family Page</h2>
+          <p class="subtitle">Hours, Sign Drives, Lessons, and Billing and Documents</p>
+        </div>
+        <div class="family-grid">
+          <article class="card lift">
+            <svg aria-hidden="true" width="96" height="72" viewBox="0 0 96 72"><rect x="45" y="30" width="6" height="42" fill="#8A958F"></rect><rect x="4" y="6" width="88" height="30" rx="5" fill="#006B3F"></rect><rect x="8" y="10" width="80" height="22" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><text x="48" y="27" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF" letter-spacing="1">HOURS</text></svg>
+            <h3>Hours</h3>
+            <p>See how close your teen is to the hours your state lists, and what's still needed, in plain words.</p>
+          </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="21,2 51,2 70,21 70,51 51,70 21,70 2,51 2,21" fill="#C8102E"></polygon><polygon points="23,7 49,7 65,23 65,49 49,65 23,65 7,49 7,23" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polygon><text x="36" y="42" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF" letter-spacing=".5">SIGN</text></svg>
+            <h3>Sign Drives</h3>
+            <p>Practice drives waiting for your signature. Sign one, or send it back with a reason.</p>
+          </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="36,3 69,36 36,69 3,36" fill="#F6C21C" stroke="#0F1B17" stroke-width="3" stroke-linejoin="round"></polygon><circle cx="36" cy="36" r="14" fill="none" stroke="#0F1B17" stroke-width="3.5"></circle><path d="M36 28v9l6 4" fill="none" stroke="#0F1B17" stroke-width="3.5" stroke-linecap="round"></path></svg>
+            <h3>Lessons</h3>
+            <p>See upcoming lessons and ask your school for an open time.</p>
+          </article>
+          <article class="card lift">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><path d="M8 6h56c0 30-6 48-28 62C14 54 8 36 8 6z" fill="#006B3F"></path><path d="M13 11h46c-1 25-6 39-23 51C19 50 14 36 13 11z" fill="none" stroke="#FFFFFF" stroke-width="2.5"></path><text x="36" y="45" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF">$</text></svg>
+            <h3>Billing &amp; Documents</h3>
+            <p>See your school's invoices, and download the hours log they keep for your teen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="no-invite">
+      <div class="container">
+        <article class="card family-panel lift">
+          <h2>No Invite Yet?</h2>
+          <p>Ask your driving school to send one. They invite you from the student's page. When it arrives, sign in here. You don't create the school account yourself.</p>
+          <a class="btn btn-primary" href="https://app.licenselogger.com/family">Sign in with your invite</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- S04 replaces this mailto with the student waitlist form -->
+    <section class="reveal" id="waitlist">
+      <div class="container">
+        <article class="card family-panel lift">
+          <h2>The Student App</h2>
+          <p class="subtitle">A Waitlist Until the Phone App Is Ready</p>
+          <p>The phone app for students is not available yet. Email us and we will tell you when you can join.</p>
+          <a class="btn btn-secondary" href="mailto:support@licenselogger.com?subject=LicenseLogger%20student%20app%20waitlist">Email the waitlist</a>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-bar">
+      <nav aria-label="Footer">
+        <a href="/families" aria-current="page">For Families</a>
+        <a href="https://app.licenselogger.com">Sign In</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:support@licenselogger.com">Contact</a>
+      </nav>
+      <p>© 2026 UltraForge LLC</p>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 </body>
 </html>
