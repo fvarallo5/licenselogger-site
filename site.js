@@ -19,58 +19,46 @@ if (toggle && links) {
   });
 }
 
-const acceptBtn = document.getElementById("acceptBtn");
-const reqChip = document.getElementById("reqChip");
-if (acceptBtn && reqChip) {
-  acceptBtn.addEventListener("click", () => {
-    reqChip.classList.add("booked");
-    reqChip.querySelector("span").textContent = "Noah · Sat 10:00 · booked";
-    acceptBtn.textContent = "Booked";
-  });
+function holdParts(state) {
+  const days = state.holdDays || 0;
+  if (days <= 0) return { value: "—", label: "months on a permit", phrase: "no listed permit hold" };
+  if (days % 30 === 0) {
+    const months = days / 30;
+    const unit = months === 1 ? "month" : "months";
+    return {
+      value: String(months),
+      label: `${unit} on a permit`,
+      phrase: `${months} ${unit} on a permit`,
+    };
+  }
+  return {
+    value: String(days),
+    label: "days on a permit",
+    phrase: `${days} days on a permit`,
+  };
 }
 
-function checklist(state) {
-  const items = [
-    { title: "Be 16 for the road test", sub: "Most states test at 16" },
-    { title: `Hold the permit ${state.holdDays} days`, sub: state.permitHold },
-  ];
-  if (state.practiceHours > 0) {
-    items.push({ title: `Log ${state.practiceHours} practice hours`, sub: state.practiceLabel });
-  }
-  if (state.nightHours > 0) {
-    items.push({ title: `Log ${state.nightHours} night hours`, sub: state.nightLabel });
-  }
-  items.push({
-    title: state.driverEdRequired ? "Finish driver ed" : "Driver ed",
-    sub: state.driverEdRequired ? "Required in this state" : "Not required for the license path",
-  });
-  items.push({ title: "Pass the written test", sub: "Confirm with the DMV" });
-  items.push({ title: "Bring the documents", sub: "Birth record, permit, parent signature — varies" });
-  return items;
+function plainSentence(state) {
+  const practice = state.practiceHours > 0
+    ? `${state.practiceHours} practice hours`
+    : "no listed practice-hour total";
+  const night = state.nightHours > 0
+    ? `${state.nightHours} night hours`
+    : "no separate night-hour total";
+  const ed = state.driverEdRequired
+    ? "driver education is listed as required"
+    : "driver education is not listed as required";
+  return `${state.name} lists ${practice}, ${night}, and ${holdParts(state).phrase}, and ${ed}.`;
 }
 
 function renderState(state) {
-  document.getElementById("stPractice").textContent = state.practiceHours || "—";
-  document.getElementById("stNight").textContent = state.nightHours || "—";
-  document.getElementById("stHold").textContent = state.holdDays || "—";
-  document.getElementById("stEd").textContent = state.driverEdRequired ? "Yes" : "No";
-  document.getElementById("stHoldNote").textContent = state.permitHold || "";
-  const ul = document.getElementById("stCheck");
-  ul.innerHTML = checklist(state).map((item) => (
-    `<li><span>${item.title}<br><small>${item.sub}</small></span></li>`
-  )).join("");
-
-  const circ = 2 * Math.PI * 88;
-  const nightCirc = 2 * Math.PI * 66;
-  const p = state.practiceHours > 0 ? Math.min(0.35, 12.4 / state.practiceHours) : 0;
-  const n = state.nightHours > 0 ? Math.min(0.4, 3 / state.nightHours) : 0;
-  const arcP = document.getElementById("arcPractice");
-  const arcN = document.getElementById("arcNight");
-  if (arcP) arcP.setAttribute("stroke-dasharray", `${(p * circ).toFixed(1)} ${circ.toFixed(1)}`);
-  if (arcN) {
-    arcN.style.display = state.nightHours > 0 ? "block" : "none";
-    arcN.setAttribute("stroke-dasharray", `${(n * nightCirc).toFixed(1)} ${nightCirc.toFixed(1)}`);
-  }
+  const hold = holdParts(state);
+  document.getElementById("stName").textContent = state.name;
+  document.getElementById("stPractice").textContent = state.practiceHours > 0 ? String(state.practiceHours) : "—";
+  document.getElementById("stNight").textContent = state.nightHours > 0 ? String(state.nightHours) : "—";
+  document.getElementById("stHold").textContent = hold.value;
+  document.getElementById("stHoldLabel").textContent = hold.label;
+  document.getElementById("stNote").textContent = plainSentence(state);
 }
 
 async function loadStates() {
@@ -79,10 +67,10 @@ async function loadStates() {
   const res = await fetch("states.json");
   const states = await res.json();
   select.innerHTML = states.map((s) => (
-    `<option value="${s.abbr}" ${s.abbr === "TX" ? "selected" : ""}>${s.name}</option>`
+    `<option value="${s.abbr}"${s.abbr === "TX" ? " selected" : ""}>${s.name}</option>`
   )).join("");
   const byAbbr = Object.fromEntries(states.map((s) => [s.abbr, s]));
-  renderState(byAbbr.TX);
+  renderState(byAbbr.TX || states[0]);
   select.addEventListener("change", () => renderState(byAbbr[select.value]));
 }
 

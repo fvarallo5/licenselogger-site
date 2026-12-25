@@ -63,6 +63,20 @@ function boxesOverlap(a, b) {
   return width > 1 && height > 1;
 }
 
+test("hero headline, lead, and demo button sit in the first screen at 390", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  async function bottom(locator) {
+    const box = await locator.boundingBox();
+    expect(box, locator.toString()).toBeTruthy();
+    return box.y + box.height;
+  }
+  expect(await bottom(page.locator("h1"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.locator(".hero-lead"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.locator(".hero-actions .btn-primary"))).toBeLessThanOrEqual(844);
+  expect(await bottom(page.getByRole("link", { name: "Book a demo", exact: true }).first())).toBeLessThanOrEqual(844);
+});
+
 test("hero picture has no overlap at 1024, 1280, and 1440", async ({ page }) => {
   await page.goto("/");
   const picture = page.locator("[data-hero-picture]");
