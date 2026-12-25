@@ -87,3 +87,23 @@ async function loadStates() {
 }
 
 loadStates().catch(() => {});
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const reveals = document.querySelectorAll(".reveal");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      entry.target.classList.remove("reveal-wait");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.16 });
+  reveals.forEach((node) => {
+    const rect = node.getBoundingClientRect();
+    const onScreen = rect.top < window.innerHeight && rect.bottom > 0;
+    if (onScreen) node.classList.add("is-in");
+    else node.classList.add("reveal-wait");
+    observer.observe(node);
+  });
+}

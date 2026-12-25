@@ -23,7 +23,7 @@ for (const file of [...htmlFiles, ...headerFiles]) {
   const text = fs.readFileSync(file, "utf8");
   if (file === "og.html") {
     if (noindexWord.test(text)) {
-      note("og.html is the OG render sheet and keeps noindex until S01 replaces it");
+      note("og.html is the OG render sheet and stays noindex");
     }
     continue;
   }
