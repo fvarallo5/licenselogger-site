@@ -20,6 +20,15 @@ try {
       if (!response || response.status() >= 400) {
         throw new Error(`${entry.path} returned ${response ? response.status() : "no response"}`);
       }
+      await page.evaluate(async () => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const reveals = [...document.querySelectorAll(".reveal")];
+        for (const node of reveals) {
+          node.scrollIntoView({ block: "center" });
+          await new Promise((resolve) => setTimeout(resolve, 60));
+        }
+        window.scrollTo(0, 0);
+      });
       const file = path.join(outDir, `${entry.name}-${width}.png`);
       await page.screenshot({ path: file, fullPage: true });
       console.log(path.relative(process.cwd(), file));

@@ -8,6 +8,42 @@ async function overflowPx(page) {
   });
 }
 
+test("reduced motion runs no transition or animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const entry of contentPages()) {
+    await page.goto(entry.path);
+    const card = page.locator(".card, .lift").first();
+    if (await card.count()) await card.hover();
+    const problems = await page.evaluate(() => {
+      const found = [];
+      const visit = (el, pseudo) => {
+        const style = getComputedStyle(el, pseudo);
+        if (pseudo && (style.content === "none" || style.content === "normal")) return;
+        const label = `${el.tagName.toLowerCase()}${pseudo || ""}`;
+        if (style.animationName !== "none") found.push(`${label} animation ${style.animationName}`);
+        const durations = style.transitionDuration.split(",").map((part) => parseFloat(part) || 0);
+        if (style.transitionProperty !== "none" && durations.some((ms) => ms > 0)) {
+          found.push(`${label} transition ${style.transitionProperty}`);
+        }
+      };
+      if (getComputedStyle(document.documentElement).scrollBehavior !== "auto") {
+        found.push("html scroll-behavior");
+      }
+      for (const el of document.querySelectorAll("*")) {
+        visit(el);
+        visit(el, "::before");
+        visit(el, "::after");
+        for (const anim of el.getAnimations()) {
+          if (anim.playState === "running") found.push(`${el.tagName.toLowerCase()} running`);
+        }
+      }
+      return found.slice(0, 8);
+    });
+    expect(problems, entry.path).toEqual([]);
+  }
+});
+
 test("no horizontal overflow at 390", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const entry of contentPages()) {
