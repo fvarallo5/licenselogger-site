@@ -1,3 +1,8 @@
+window.addEventListener("load", () => {
+  const chalk = document.getElementById("chalkCss");
+  if (chalk) chalk.media = "all";
+});
+
 const nav = document.getElementById("nav");
 const toggle = document.getElementById("navToggle");
 const links = document.getElementById("navLinks");
@@ -254,3 +259,36 @@ document.querySelectorAll("form[data-endpoint]").forEach((form) => {
     submitLead(form);
   });
 });
+
+function setupShotTabs() {
+  const root = document.querySelector("[data-shot-tabs]");
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panels = [...root.querySelectorAll('[role="tabpanel"]')];
+  function select(index) {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute("aria-selected", String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (panels[i]) panels[i].hidden = !on;
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      select(index);
+    });
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+}
+
+setupShotTabs();

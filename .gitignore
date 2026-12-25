@@ -1,6 +1,6 @@
 .DS_Store
 node_modules/
-shots/
+/shots/
 test-results/
 playwright-report/
 blob-report/
