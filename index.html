@@ -81,7 +81,9 @@
   }
   </script>
 
+  <link rel="preload" href="assets/fonts/overpass-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="chalk.css" media="print" id="chalkCss" />
 </head>
 <body>
   <header class="nav" id="nav">
@@ -120,9 +122,13 @@
         <p class="hero-note">Hour rules for all 50 states and DC · Works on a phone, tablet or desk computer</p>
       </div>
 
-      <!-- S05: swap the drawn Today card for the real Today screenshot. Keep this picture as the small-screen fallback. -->
+      <!-- Wide screens show the sample-school Today screenshot. Under 900px the drawn picture is the fallback. -->
       <div class="container hero-picture" data-hero-picture aria-hidden="true">
-        <div class="hero-today" data-hero-part data-shot-slot="hero-today">
+        <picture class="hero-shot" data-hero-part>
+          <source media="(min-width: 901px)" srcset="assets/shots/today.webp" type="image/webp" />
+          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAPAAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="1440" height="900" alt="" />
+        </picture>
+        <div class="hero-today hero-drawn" data-shot-slot="hero-today">
           <div class="today-bar">
             <img src="assets/brand/icon.svg" width="26" height="26" alt="" />
             <span class="today-school">Green Light Driving</span>
@@ -257,41 +263,58 @@
             <svg aria-hidden="true" width="96" height="72" viewBox="0 0 96 72"><rect x="45" y="30" width="6" height="42" fill="#8A958F"></rect><rect x="4" y="6" width="88" height="30" rx="5" fill="#006B3F"></rect><rect x="8" y="10" width="80" height="22" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><text x="48" y="27" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF" letter-spacing="1">TODAY</text></svg>
             <h3>Today</h3>
             <p>What needs you right now: drives to sign, lesson requests, cars due for inspection, invoices past due.</p>
-            <div class="shot-slot" data-shot-slot="today"></div>
           </article>
           <article class="card lift">
             <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="36,3 69,36 36,69 3,36" fill="#F6C21C" stroke="#0F1B17" stroke-width="3" stroke-linejoin="round"></polygon><circle cx="36" cy="36" r="14" fill="none" stroke="#0F1B17" stroke-width="3.5"></circle><path d="M36 28v9l6 4" fill="none" stroke="#0F1B17" stroke-width="3.5" stroke-linecap="round"></path></svg>
             <h3>Schedule</h3>
             <p>Lessons by instructor and car, with pickup or meet-at-lot. Families request a time and you accept with one tap.</p>
-            <div class="shot-slot" data-shot-slot="schedule"></div>
           </article>
           <article class="card lift">
             <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="36,3 68,27 68,69 4,69 4,27" fill="#C8DC2B" stroke="#0F1B17" stroke-width="3" stroke-linejoin="round"></polygon><circle cx="27" cy="33" r="5" fill="#0F1B17"></circle><circle cx="46" cy="36" r="4.5" fill="#0F1B17"></circle><path d="M27 39v13M27 44l-7 5M27 44l7 4M27 52l-5 10M27 52l5 10M46 41v11M46 45l-6 4M46 45l6 3M46 52l-4 9M46 52l4 9" stroke="#0F1B17" stroke-width="3.5" stroke-linecap="round"></path></svg>
             <h3>Students</h3>
             <p>Every student's progress toward the state's hours, the skills they've practiced and their next lesson.</p>
-            <div class="shot-slot" data-shot-slot="students"></div>
           </article>
           <article class="card lift">
             <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><polygon points="21,2 51,2 70,21 70,51 51,70 21,70 2,51 2,21" fill="#C8102E"></polygon><polygon points="23,7 49,7 65,23 65,49 49,65 23,65 7,49 7,23" fill="none" stroke="#FFFFFF" stroke-width="2.5"></polygon><text x="36" y="42" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="17" fill="#FFFFFF" letter-spacing=".5">SIGN</text></svg>
             <h3>Sign-Offs</h3>
             <p>Lesson drives waiting for an instructor and practice drives waiting for a parent, in one queue.</p>
-            <div class="shot-slot" data-shot-slot="sign-offs"></div>
           </article>
           <article class="card lift">
             <svg aria-hidden="true" width="72" height="72" viewBox="0 0 72 72"><path d="M8 6h56c0 30-6 48-28 62C14 54 8 36 8 6z" fill="#006B3F"></path><path d="M13 11h46c-1 25-6 39-23 51C19 50 14 36 13 11z" fill="none" stroke="#FFFFFF" stroke-width="2.5"></path><text x="36" y="45" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="28" fill="#FFFFFF">$</text></svg>
             <h3>Money</h3>
             <p>Lesson packages, invoices, payments, and instructor pay by period.</p>
-            <div class="shot-slot" data-shot-slot="money"></div>
           </article>
           <article class="card lift">
             <svg aria-hidden="true" width="104" height="72" viewBox="0 0 104 72"><rect x="21" y="34" width="5" height="38" fill="#8A958F"></rect><rect x="4" y="2" width="40" height="40" rx="5" fill="#1D5FAF"></rect><rect x="8" y="6" width="32" height="32" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2"></rect><text x="24" y="33" text-anchor="middle" font-family="Overpass, sans-serif" font-weight="800" font-size="26" fill="#FFFFFF">P</text><path d="M74 8h8l12 56H62z" fill="#F26B1D"></path><path d="M71 22h14l2.6 12H68.4zM67.3 40h21.4l2.5 12H64.8z" fill="#FFFFFF"></path><rect x="56" y="62" width="44" height="8" rx="2" fill="#F26B1D"></rect></svg>
             <h3>Cars &amp; Lots</h3>
             <p>Dual-control cars with inspection and registration dates, and the lots where lessons meet.</p>
-            <div class="shot-slot" data-shot-slot="cars-lots"></div>
           </article>
+        </div>
+        <div class="desk-viewer" data-shot-tabs>
+          <p class="lede">These screens are the sample school.</p>
+          <div class="shot-tabs" role="tablist" aria-label="Sample school screens">
+            <button type="button" role="tab" id="shot-tab-today" aria-controls="shot-panel-today" aria-selected="true">Today</button>
+            <button type="button" role="tab" id="shot-tab-schedule" aria-controls="shot-panel-schedule" aria-selected="false" tabindex="-1">Schedule</button>
+            <button type="button" role="tab" id="shot-tab-students" aria-controls="shot-panel-students" aria-selected="false" tabindex="-1">Students</button>
+            <button type="button" role="tab" id="shot-tab-sign-offs" aria-controls="shot-panel-sign-offs" aria-selected="false" tabindex="-1">Sign-Offs</button>
+          </div>
+          <div class="shot-panel" id="shot-panel-today" role="tabpanel" aria-labelledby="shot-tab-today">
+            <img src="assets/shots/today.webp" width="1440" height="900" alt="Today on the sample school desk, with items that need attention" loading="lazy" />
+          </div>
+          <div class="shot-panel" id="shot-panel-schedule" role="tabpanel" aria-labelledby="shot-tab-schedule" hidden>
+            <img src="assets/shots/schedule.webp" width="1440" height="900" alt="Schedule on the sample school desk, with lessons by instructor" loading="lazy" />
+          </div>
+          <div class="shot-panel" id="shot-panel-students" role="tabpanel" aria-labelledby="shot-tab-students" hidden>
+            <img src="assets/shots/students.webp" width="1440" height="900" alt="Students on the sample school desk, with hour progress" loading="lazy" />
+          </div>
+          <div class="shot-panel" id="shot-panel-sign-offs" role="tabpanel" aria-labelledby="shot-tab-sign-offs" hidden>
+            <img src="assets/shots/sign-offs.webp" width="1440" height="900" alt="Sign-Offs on the sample school desk, with drives waiting for a signature" loading="lazy" />
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- proof -->
 
     <section class="reveal" id="states">
       <div class="container state-wrap">
@@ -373,7 +396,7 @@
 
     <section class="close reveal" id="demo">
       <div class="container">
-        <img src="assets/brand/logo-on-green.svg" width="288" height="72" alt="LicenseLogger" />
+        <img src="assets/brand/logo-on-green.svg" width="288" height="72" alt="LicenseLogger" loading="lazy" />
         <h2 id="demo-title">See Your School Day on LicenseLogger</h2>
         <p class="subtitle">A 20-Minute Video Call with Your Own State's Rules</p>
         <form class="lead-form" id="demo-form" method="post" action="#demo" data-kind="school_demo" data-endpoint="https://nqfjudwncistygsmcgrq.supabase.co/functions/v1/marketing-leads" aria-labelledby="demo-title" novalidate>
@@ -421,6 +444,6 @@
       <p>© 2026 UltraForge LLC</p>
     </div>
   </footer>
-  <script src="site.js"></script>
+  <script src="site.js" defer></script>
 </body>
 </html>

@@ -247,3 +247,24 @@ test("demo and waitlist forms post the contract and show success, errors, and va
   await waitlist.locator('button[type="submit"]').click();
   await expect(waitlist.locator("[data-form-status]")).toContainText(/please try again in a few minutes/i);
 });
+
+test("sample-school screens switch by click and keyboard with no autoplay", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(4);
+  await expect(page.locator("#shot-panel-today")).toBeVisible();
+  await expect(page.locator("#shot-panel-schedule")).toBeHidden();
+  await page.waitForTimeout(1200);
+  await expect(page.locator("#shot-panel-today")).toBeVisible();
+  await tabs.nth(1).click();
+  await expect(page.locator("#shot-panel-schedule")).toBeVisible();
+  await expect(page.locator("#shot-panel-today")).toBeHidden();
+  await tabs.nth(1).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#shot-panel-students")).toBeVisible();
+  await page.keyboard.press("End");
+  await expect(page.locator("#shot-panel-sign-offs")).toBeVisible();
+  await page.keyboard.press("Home");
+  await expect(page.locator("#shot-panel-today")).toBeVisible();
+});
