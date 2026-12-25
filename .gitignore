@@ -1,1 +1,7 @@
 .DS_Store
+node_modules/
+shots/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
