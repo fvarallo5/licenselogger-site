@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://nqfjudwncistygsmcgrq.supabase.co" />
   <title>LicenseLogger: Driving School Software with Every Student's Hours on One Record</title>
   <meta name="description" content="You'll know who is ready for the road test without chasing paper logs." />
   <meta name="theme-color" content="#006B3F" />
@@ -161,11 +162,11 @@
             </div>
             <div class="bar-block">
               <div class="bar-label"><span>Practice</span><b>21 of 30 h</b></div>
-              <div class="bar"><span style="width: 70%"></span></div>
+              <div class="bar"><span class="bar-practice"></span></div>
             </div>
             <div class="bar-block">
               <div class="bar-label"><span>Night</span><b>6 of 10 h</b></div>
-              <div class="bar"><span class="bar-night" style="width: 60%"></span></div>
+              <div class="bar"><span class="bar-night"></span></div>
             </div>
             <p class="phone-left">9 practice hours still needed</p>
             <div class="phone-drive">
@@ -373,11 +374,37 @@
     <section class="close reveal" id="demo">
       <div class="container">
         <img src="assets/brand/logo-on-green.svg" width="288" height="72" alt="LicenseLogger" />
-        <h2>See Your School Day on LicenseLogger</h2>
+        <h2 id="demo-title">See Your School Day on LicenseLogger</h2>
         <p class="subtitle">A 20-Minute Video Call with Your Own State's Rules</p>
-        <div class="close-actions">
-          <a class="btn btn-on-green" href="#demo">Book a demo</a>
-        </div>
+        <form class="lead-form" id="demo-form" method="post" action="#demo" data-kind="school_demo" data-endpoint="https://nqfjudwncistygsmcgrq.supabase.co/functions/v1/marketing-leads" aria-labelledby="demo-title" novalidate>
+          <div class="hp-field" inert aria-hidden="true">
+            <label for="demo-company">Company website</label>
+            <input id="demo-company" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" required />
+          <p class="field-error" id="demo-name-error" data-error-for="name"></p>
+          <label for="demo-organization">School name</label>
+          <input id="demo-organization" name="organization" type="text" autocomplete="organization" required />
+          <p class="field-error" id="demo-organization-error" data-error-for="organization"></p>
+          <label for="demo-region">State</label>
+          <select id="demo-region" name="region" autocomplete="address-level1" required>
+            <option value="">Choose a state</option>
+          </select>
+          <p class="field-error" id="demo-region-error" data-error-for="region"></p>
+          <label for="demo-email">Email</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+          <p class="field-error" id="demo-email-error" data-error-for="email"></p>
+          <label for="demo-phone">Phone <span class="hint">optional</span></label>
+          <input id="demo-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" />
+          <p class="field-error" id="demo-phone-error" data-error-for="phone"></p>
+          <label for="demo-instructors">Number of instructors <span class="hint">optional</span></label>
+          <input id="demo-instructors" name="instructor_count" type="number" inputmode="numeric" min="1" step="1" />
+          <p class="field-error" id="demo-instructors-error" data-error-for="instructor_count"></p>
+          <button class="btn btn-primary" type="submit">Book a demo</button>
+          <p class="form-note">We'll use this to set up the call. Read the <a href="privacy.html">privacy policy</a>.</p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>

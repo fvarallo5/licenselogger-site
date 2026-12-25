@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://nqfjudwncistygsmcgrq.supabase.co" />
   <title>Privacy Policy — LicenseLogger</title>
   <meta name="description" content="How LicenseLogger collects and uses student, parent, and school data, including location and hours for drivers age 13–17." />
   <meta name="theme-color" content="#006B3F" />
@@ -19,17 +20,17 @@
       <a class="brand" href="/">
         <img src="assets/brand/logo-on-light.svg" width="208" height="52" alt="LicenseLogger" />
       </a>
-      <nav class="foot" style="border:0;padding:0">
+      <nav class="foot legal-nav" aria-label="Header">
         <a href="/">Home</a>
         <a href="terms.html">Terms</a>
-        <a href="mailto:support.ultraforgellc@gmail.com">Support</a>
+        <a href="#contact">Support</a>
       </nav>
     </div>
   </header>
 
   <article class="legal">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: October 18, 2026 · Version 0.1</p>
+    <p class="updated">Last updated: December 25, 2026 · Version 0.2</p>
     <p>
       LicenseLogger is operated by <strong>UltraForge LLC</strong> (“we,” “us”), a New Jersey limited liability company.
       This policy covers the website at licenselogger.com, the sample desk at app.licenselogger.com,
@@ -53,38 +54,58 @@
       <li><strong>Student profile</strong> on the phone: name, birthday, state, optional permit date, optional parent contact and school code. Stored on the device first.</li>
       <li><strong>Location and motion</strong> when a drive is started or auto-track is on: GPS points to measure miles and draw a route, and on iOS Motion &amp; Fitness to tell driving from sitting still. Location is not collected when tracking is off.</li>
       <li><strong>Hours and lessons:</strong> start/end, practice vs instruction, night flag, sparse route, school bookings, checklist progress.</li>
-      <li><strong>Site usage:</strong> the marketing site is static. We do not run an advertising pixel on licenselogger.com.</li>
+      <li><strong>Site usage:</strong> the marketing site is static. We do not run analytics or an advertising pixel on licenselogger.com.</li>
+      <li><strong>Demo and waitlist forms:</strong> described in the next section.</li>
     </ul>
 
-    <h2>3. How we use it</h2>
+    <h2>3. Demo requests and the student waitlist</h2>
+    <p>
+      The school demo form asks for your name, school name, state, and email. Phone and the number of instructors are optional.
+      The student waitlist form asks for an email only. We also store the page address you submitted from.
+    </p>
+    <p>
+      We save those requests in LicenseLogger's own database (Supabase) and email them to us through Resend.
+      We do not sell them. To ask for deletion, email support@licenselogger.com.
+    </p>
+
+    <h2>4. How we use it</h2>
     <p>
       To compute permit hours, show the state checklist, run the school day, show what the family sees, and provide support.
       We do not sell this data. We do not use precise location for ads.
     </p>
 
-    <h2>4. Sharing</h2>
+    <h2>5. Sharing</h2>
     <p>
       Inside a school, staff see the students they are allowed to see (owner/admin vs instructor vs parent).
       We may use infrastructure vendors (hosting, email, future Auth) as processors. We disclose if the law requires it.
     </p>
 
-    <h2>5. Retention and deletion</h2>
+    <h2>6. Retention and deletion</h2>
     <p>
       Phone hours stay on the device until the student joins a school or deletes the app data.
-      When accounts exist, a school or parent can ask us to delete a student record at
-      <a href="mailto:support.ultraforgellc@gmail.com">support.ultraforgellc@gmail.com</a>.
+      A school or parent can ask us to delete a student record, a demo request, or a waitlist email at support@licenselogger.com.
     </p>
 
-    <h2>6. Sample desk</h2>
+    <h2>7. Sample desk</h2>
     <p>
       app.licenselogger.com currently shows fictional sample students. Do not enter real names or real minors’ data there.
     </p>
 
-    <h2>7. Contact</h2>
-    <p>
-      UltraForge LLC ·
-      <a href="mailto:support.ultraforgellc@gmail.com">support.ultraforgellc@gmail.com</a>
-    </p>
+    <h2>8. Contact</h2>
+    <p>UltraForge LLC · support@licenselogger.com</p>
   </article>
+
+  <footer id="contact">
+    <div class="container footer-bar">
+      <nav aria-label="Footer">
+        <a href="/families">For Families</a>
+        <a href="https://app.licenselogger.com">Sign In</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="mailto:support@licenselogger.com">Contact</a>
+      </nav>
+      <p>© 2026 UltraForge LLC</p>
+    </div>
+  </footer>
 </body>
 </html>
