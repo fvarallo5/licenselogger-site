@@ -1,0 +1,32 @@
+# LicenseLogger
+
+LicenseLogger is software for driving schools. It keeps every student's lessons, practice drives, and signatures on one record, so the office can see who is ready for the road test without chasing paper logs. UltraForge LLC operates LicenseLogger. The instructor desk is at https://app.licenselogger.com. Families and students use it only through an invite from their driving school.
+
+## Who It Is For
+
+- Driving schools first: owners, the front desk, and instructors
+- Parents and students, through an invite from their driving school
+
+## Key Facts
+
+- Every minute behind the wheel counts, parking practice included
+- Every drive keeps its time, miles, the skills practiced, and a signature
+- Hour rules for all 50 states and DC
+- Families and students never pay
+- The hours log is a record for the school and the family. It is not a filing with your state's licensing agency
+- School pricing is not published yet
+- The student phone app is not available yet. The waitlist is on the families page
+- Support: support@licenselogger.com
+
+## Pages
+
+- [Home](https://licenselogger.com/): Driving school software, the desk, state hour rules, and common questions.
+- [Families](https://licenselogger.com/families): What a school invite means for parents and students, and the student-app waitlist.
+- [Privacy](https://licenselogger.com/privacy.html): Privacy Policy.
+- [Terms](https://licenselogger.com/terms.html): Terms of Service.
+
+## Summary
+
+- LicenseLogger is driving-school software made by UltraForge LLC.
+- Schools book a demo. Families sign in with an invite from their school.
+- Families and students never pay. School prices are not listed on this site yet.
