@@ -110,7 +110,7 @@ for (const file of publicHtml) {
   const text = fs.readFileSync(file, "utf8");
   const canonicals = tags(text, /<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi);
   const expected = canonicalFor(file);
-  const needsOg = file === "index.html" || file === "families.html" || file === "state-driving-hours.html" || file.startsWith("state-driving-hours/");
+  const needsOg = file === "index.html" || file === "families.html" || file === "state-driving-hours.html" || file.startsWith("state-driving-hours/") || file === "templates/supervised-driving-log.html";
   if (expected) {
     if (canonicals.length !== 1) fail(`${file} has ${canonicals.length} canonical links; expected 1`);
     else if (attr(canonicals[0], "href") !== expected) {
@@ -214,6 +214,7 @@ if (!fs.existsSync("llms.txt")) {
     "https://licenselogger.com/privacy.html",
     "https://licenselogger.com/terms.html",
     "https://licenselogger.com/state-driving-hours",
+    "https://licenselogger.com/templates/supervised-driving-log",
   ];
   for (const phrase of required) {
     if (!llms.includes(phrase)) fail(`llms.txt is missing ${JSON.stringify(phrase)}`);
@@ -244,6 +245,12 @@ if (!navBlock(families, "Footer").includes('href="/families"')) fail("families f
 if (!home.includes(">See Every State<")) fail("home state section does not link See Every State");
 if (!navBlock(home, "Footer").includes('href="/state-driving-hours"')) fail("home footer does not link the state index");
 if (!navBlock(families, "Footer").includes('href="/state-driving-hours"')) fail("families footer does not link the state index");
+const templateHref = 'href="/templates/supervised-driving-log"';
+if (!navBlock(home, "Footer").includes(templateHref)) fail("home footer does not link the driving log template");
+if (!navBlock(families, "Footer").includes(templateHref)) fail("families footer does not link the driving log template");
+if (!families.includes('>Free Supervised Driving Log Template</a>')) {
+  fail("families page does not link the driving log template in the body");
+}
 
 const homeBlocks = jsonLdBlocks(home);
 const homeBad = homeBlocks.filter((block) => block.__error);
@@ -395,5 +402,22 @@ for (const file of stateFiles) {
   }
 }
 if (stateFiles.length !== 52) fail(`expected 52 state hour files, found ${stateFiles.length}`);
+
+const logFile = "templates/supervised-driving-log.html";
+if (!fs.existsSync(logFile)) {
+  fail(`${logFile} is missing`);
+} else {
+  const text = fs.readFileSync(logFile, "utf8");
+  const blocks = jsonLdBlocks(text).filter((block) => !block.__error);
+  const types = blocks.map((block) => block["@type"]);
+  if (!types.includes("CreativeWork")) fail(`${logFile} is missing CreativeWork JSON-LD`);
+  if (!types.includes("BreadcrumbList")) fail(`${logFile} is missing BreadcrumbList JSON-LD`);
+  const work = blocks.find((block) => block["@type"] === "CreativeWork");
+  if (!work || work.isAccessibleForFree !== true) fail(`${logFile} CreativeWork is not free`);
+  if (work && work.url !== "https://licenselogger.com/templates/supervised-driving-log") {
+    fail(`${logFile} CreativeWork url is ${work.url || "missing"}`);
+  }
+  if (/<input\b[^>]*type\s*=\s*["']email["']/i.test(text)) fail(`${logFile} has an email field`);
+}
 
 if (failures.length > 0) process.exit(1);

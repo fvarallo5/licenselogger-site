@@ -13,6 +13,13 @@ if (nav) {
   }, { passive: true });
 }
 
+const printLog = document.getElementById("printLog");
+if (printLog) {
+  printLog.addEventListener("click", () => {
+    window.print();
+  });
+}
+
 if (toggle && links) {
   toggle.addEventListener("click", () => {
     const open = links.classList.toggle("open");
