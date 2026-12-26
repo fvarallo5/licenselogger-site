@@ -42,6 +42,36 @@ for (const file of files) {
   }
 }
 
+const appsPage = "alternatives/driving-log-apps.html";
+if (!fs.existsSync(appsPage)) {
+  fail(`${appsPage} is missing`);
+} else {
+  const html = fs.readFileSync(appsPage, "utf8");
+  const hit = bannedHit(html);
+  if (hit) fail(`${appsPage} contains banned word ${hit}`);
+  const phrases = [
+    "Family driving log apps help a parent and teen record practice drives.",
+    "The school still has to bring those drives together with its own lessons, signatures and the state's hour rules.",
+    "Pricing Coming Soon",
+    "Families and Students Never Pay",
+    "Families and students never pay.",
+    "Usually no",
+    "Varies",
+    ">Today<",
+    ">Schedule<",
+    ">Students<",
+    ">Sign-Offs<",
+    ">Money<",
+    ">Cars &amp; Lots<",
+  ];
+  for (const phrase of phrases) {
+    if (!html.includes(phrase)) fail(`${appsPage} is missing ${JSON.stringify(phrase)}`);
+  }
+  if (/GoTime|aggregateRating|reviewCount/i.test(html)) {
+    fail(`${appsPage} names a product or adds a rating`);
+  }
+}
+
 const logPage = "templates/supervised-driving-log.html";
 if (!fs.existsSync(logPage)) {
   fail(`${logPage} is missing`);

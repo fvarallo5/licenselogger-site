@@ -18,6 +18,9 @@ export function contentPages() {
   if (fs.existsSync("templates/supervised-driving-log.html")) {
     pages.push({ path: "/templates/supervised-driving-log", name: "supervised-driving-log" });
   }
+  if (fs.existsSync("alternatives/driving-log-apps.html")) {
+    pages.push({ path: "/alternatives/driving-log-apps", name: "driving-log-apps" });
+  }
   const dir = "state-driving-hours";
   if (fs.existsSync(dir)) {
     for (const name of fs.readdirSync(dir).filter((file) => file.endsWith(".html")).sort()) {
@@ -47,6 +50,7 @@ export function a11yPaths() {
       || pagePath === "/families"
       || pagePath.startsWith("/state-driving-hours")
       || pagePath === "/templates/supervised-driving-log"
+      || pagePath === "/alternatives/driving-log-apps"
     ));
 }
 
@@ -70,6 +74,7 @@ export function reviewShotPages() {
     "/families",
     "/state-driving-hours",
     "/templates/supervised-driving-log",
+    "/alternatives/driving-log-apps",
     "/state-driving-hours/new-jersey",
     "/state-driving-hours/iowa",
     "/privacy.html",
@@ -87,6 +92,7 @@ export function canonicalFor(file) {
   if (file === "terms.html") return `${LIVE}/terms.html`;
   if (file === "state-driving-hours.html") return `${LIVE}/state-driving-hours`;
   if (file === "templates/supervised-driving-log.html") return `${LIVE}/templates/supervised-driving-log`;
+  if (file === "alternatives/driving-log-apps.html") return `${LIVE}/alternatives/driving-log-apps`;
   const match = /^state-driving-hours\/([a-z0-9-]+)\.html$/.exec(file);
   if (match) return `${LIVE}/state-driving-hours/${match[1]}`;
   return "";
