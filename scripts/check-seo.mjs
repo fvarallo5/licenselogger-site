@@ -110,7 +110,7 @@ for (const file of publicHtml) {
   const text = fs.readFileSync(file, "utf8");
   const canonicals = tags(text, /<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi);
   const expected = canonicalFor(file);
-  const needsOg = file === "index.html" || file === "families.html" || file === "state-driving-hours.html" || file.startsWith("state-driving-hours/") || file === "templates/supervised-driving-log.html";
+  const needsOg = file === "index.html" || file === "families.html" || file === "state-driving-hours.html" || file.startsWith("state-driving-hours/") || file === "templates/supervised-driving-log.html" || file === "alternatives/driving-log-apps.html";
   if (expected) {
     if (canonicals.length !== 1) fail(`${file} has ${canonicals.length} canonical links; expected 1`);
     else if (attr(canonicals[0], "href") !== expected) {
@@ -215,6 +215,7 @@ if (!fs.existsSync("llms.txt")) {
     "https://licenselogger.com/terms.html",
     "https://licenselogger.com/state-driving-hours",
     "https://licenselogger.com/templates/supervised-driving-log",
+    "https://licenselogger.com/alternatives/driving-log-apps",
   ];
   for (const phrase of required) {
     if (!llms.includes(phrase)) fail(`llms.txt is missing ${JSON.stringify(phrase)}`);
@@ -248,6 +249,10 @@ if (!navBlock(families, "Footer").includes('href="/state-driving-hours"')) fail(
 const templateHref = 'href="/templates/supervised-driving-log"';
 if (!navBlock(home, "Footer").includes(templateHref)) fail("home footer does not link the driving log template");
 if (!navBlock(families, "Footer").includes(templateHref)) fail("families footer does not link the driving log template");
+const appsHref = 'href="/alternatives/driving-log-apps"';
+if (!home.includes(appsHref)) fail("home does not link the driving log apps page");
+if (!navBlock(home, "Footer").includes(appsHref)) fail("home footer does not link the driving log apps page");
+if (!navBlock(families, "Footer").includes(appsHref)) fail("families footer does not link the driving log apps page");
 if (!families.includes('>Free Supervised Driving Log Template</a>')) {
   fail("families page does not link the driving log template in the body");
 }
@@ -418,6 +423,33 @@ if (!fs.existsSync(logFile)) {
     fail(`${logFile} CreativeWork url is ${work.url || "missing"}`);
   }
   if (/<input\b[^>]*type\s*=\s*["']email["']/i.test(text)) fail(`${logFile} has an email field`);
+}
+
+const appsFile = "alternatives/driving-log-apps.html";
+if (!fs.existsSync(appsFile)) {
+  fail(`${appsFile} is missing`);
+} else {
+  const text = fs.readFileSync(appsFile, "utf8");
+  const blocks = jsonLdBlocks(text).filter((block) => !block.__error);
+  const types = blocks.map((block) => block["@type"]);
+  if (!types.includes("WebPage")) fail(`${appsFile} is missing WebPage JSON-LD`);
+  if (!types.includes("BreadcrumbList")) fail(`${appsFile} is missing BreadcrumbList JSON-LD`);
+  if (types.includes("AggregateRating") || types.includes("Review") || hasKey(blocks, "aggregateRating")) {
+    fail(`${appsFile} includes a rating`);
+  }
+  const pageLd = blocks.find((block) => block["@type"] === "WebPage");
+  if (pageLd && pageLd.url !== "https://licenselogger.com/alternatives/driving-log-apps") {
+    fail(`${appsFile} WebPage url is ${pageLd.url || "missing"}`);
+  }
+  const crumbs = blocks.find((block) => block["@type"] === "BreadcrumbList");
+  const items = crumbs && Array.isArray(crumbs.itemListElement) ? crumbs.itemListElement : [];
+  if (!items[0] || items[0].name !== "Home") fail(`${appsFile} breadcrumb does not start at Home`);
+  const stateIndex = fs.existsSync("state-driving-hours.html")
+    ? fs.readFileSync("state-driving-hours.html", "utf8")
+    : "";
+  if (!stateIndex.includes('href="/alternatives/driving-log-apps"')) {
+    fail("state index does not link the driving log apps page");
+  }
 }
 
 if (failures.length > 0) process.exit(1);

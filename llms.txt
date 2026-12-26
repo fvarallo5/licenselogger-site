@@ -26,6 +26,7 @@ LicenseLogger is software for driving schools. It keeps every student's lessons,
 - [Terms](https://licenselogger.com/terms.html): Terms of Service.
 - [State Driving Hours](https://licenselogger.com/state-driving-hours): Supervised practice hours, night hours, and permit time for all 50 states and DC.
 - [Supervised Driving Log Template](https://licenselogger.com/templates/supervised-driving-log): A free printable driving log, plus each state's own form where one is published. No sign-up.
+- [Driving Log Apps](https://licenselogger.com/alternatives/driving-log-apps): What family driving log apps track, and what a driving school still needs on one student record. No named products. Families and students never pay.
 
 ## Summary
 

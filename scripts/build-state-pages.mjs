@@ -77,6 +77,7 @@ export function sitemapLocs(data) {
     `${LIVE}/terms.html`,
     `${LIVE}/state-driving-hours`,
     `${LIVE}/templates/supervised-driving-log`,
+    `${LIVE}/alternatives/driving-log-apps`,
     ...sortedStates(data).map((state) => `${LIVE}/state-driving-hours/${state.slug}`),
   ];
 }
