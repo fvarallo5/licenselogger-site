@@ -83,7 +83,8 @@ a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .lede a:not(.btn),
 .faq p a:not(.btn),
-.source-line a:not(.btn) {
+.source-line a:not(.btn),
+.family-grid a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -161,6 +162,7 @@ a:hover { text-decoration: underline; }
   gap: 0.4rem;
   padding: 0.75rem 1.15rem;
   border-radius: 999px;
+  font-family: inherit;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
@@ -252,6 +254,10 @@ section { padding: 4.25rem 0; text-align: center; }
   margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.875rem;
+}
+.hero-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Hero product picture. Two parts sit side by side; they never stack on top of each other. */
@@ -988,4 +994,92 @@ footer {
     font-weight: 600;
     font-size: 0.75rem;
   }
+}
+
+.form-table th:nth-child(1) { width: 28%; }
+.form-table th:nth-child(2) { width: 72%; }
+
+.log-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.log-table {
+  width: 100%;
+  min-width: 64rem;
+  border-collapse: collapse;
+  text-align: left;
+  background: #fff;
+}
+.log-table caption {
+  caption-side: top;
+  text-align: center;
+  font-weight: 800;
+  padding: 0.75rem 0.5rem 0.35rem;
+}
+.log-table th,
+.log-table td {
+  border: 1px solid var(--line);
+  height: 2.15rem;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.log-table thead th {
+  color: var(--brand);
+  background: var(--brand-soft);
+  height: auto;
+  line-height: 1.25;
+}
+.log-table tfoot th { text-align: left; }
+
+@media print {
+  header,
+  footer,
+  .no-print,
+  .btn,
+  .nav {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  section { padding: 0 !important; }
+  .reveal,
+  .reveal-wait,
+  .reveal.is-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .log-scroll {
+    display: block;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .log-table {
+    width: 100%;
+  }
+  .log-table th,
+  .log-table td {
+    height: 22pt;
+    font-size: 8pt;
+    color: #000;
+    border-color: #000;
+  }
+  .log-table thead th {
+    color: #000;
+    background: #fff;
+  }
+}
+
+@page {
+  size: landscape;
+  margin: 0.4in;
 }

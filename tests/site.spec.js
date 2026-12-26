@@ -302,3 +302,46 @@ test("state picker shows reconciled hours from the canonical export", async ({ p
   await page.locator("#stateSelect").selectOption("CT");
   await expect(page.locator("#stNight")).toHaveText("5");
 });
+
+test("supervised driving log is free to print and linked from the site", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/templates/supervised-driving-log");
+  await expect(page).toHaveTitle("Free Supervised Driving Log Template | LicenseLogger");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://licenselogger.com/templates/supervised-driving-log",
+  );
+  await expect(page.locator("h1")).toHaveText("Free Supervised Driving Log Template");
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
+  await expect(page.locator("#printLog")).toHaveText("Print or save as PDF");
+  await expect(page.locator(".log-table tbody tr")).toHaveCount(15);
+  await expect(page.locator(".log-table tfoot")).toContainText("Totals");
+  await expect(page.locator("#state-forms tbody tr").first()).toBeVisible();
+
+  const csv = await page.request.get("/assets/templates/supervised-driving-log.csv");
+  expect(csv.ok()).toBeTruthy();
+  expect(csv.headers()["content-type"]).toContain("text/csv");
+  const body = (await csv.text()).replace(/^\uFEFF/, "");
+  const lines = body.split(/\r?\n/).filter((line) => line.length > 0);
+  expect(lines[0]).toBe("Date,Start Time,End Time,Total Minutes,Day or Night,Miles,Skills Practiced,Supervisor Name,Supervisor Signature");
+  expect(lines).toHaveLength(16);
+  expect(body).not.toMatch(/(^|\n)\s*[=+\-@]/);
+
+  await page.emulateMedia({ media: "print" });
+  await page.goto("/templates/supervised-driving-log");
+  await expect(page.locator("header")).toBeHidden();
+  await expect(page.locator("footer")).toBeHidden();
+  await expect(page.locator("#printLog")).toBeHidden();
+  await expect(page.getByRole("heading", { name: "Find Your State's Own Form" })).toBeHidden();
+  await expect(page.locator(".log-table")).toBeVisible();
+  await expect(page.locator(".log-table tbody tr")).toHaveCount(15);
+
+  await page.emulateMedia({ media: "screen" });
+  await page.goto("/state-driving-hours/new-jersey");
+  await expect(page.locator("main").getByRole("link", { name: "Free Supervised Driving Log Template" })).toBeVisible();
+  await page.goto("/families");
+  await expect(page.locator("main").getByRole("link", { name: "Free Supervised Driving Log Template" })).toBeVisible();
+  await expect(page.locator("footer").getByRole("link", { name: "Driving Log Template" })).toBeVisible();
+  await page.goto("/");
+  await expect(page.locator("footer").getByRole("link", { name: "Driving Log Template" })).toBeVisible();
+});

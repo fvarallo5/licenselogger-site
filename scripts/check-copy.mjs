@@ -26,6 +26,7 @@ try {
 
 const files = ["state-driving-hours.html"];
 for (const state of sortedStates(data)) files.push(`state-driving-hours/${state.slug}.html`);
+const templateHref = 'href="/templates/supervised-driving-log"';
 
 for (const file of files) {
   if (!fs.existsSync(file)) {
@@ -36,6 +37,44 @@ for (const file of files) {
   const hit = bannedHit(html);
   if (hit) fail(`${file} contains banned word ${hit}`);
   if (/<b>0<\/b>|\b0 hours\b|\b0 at night\b/.test(html)) fail(`${file} shows 0 hours`);
+  if (file.startsWith("state-driving-hours/") && !html.includes(templateHref)) {
+    fail(`${file} does not link the driving log template`);
+  }
+}
+
+const logPage = "templates/supervised-driving-log.html";
+if (!fs.existsSync(logPage)) {
+  fail(`${logPage} is missing`);
+} else {
+  const html = fs.readFileSync(logPage, "utf8");
+  const hit = bannedHit(html);
+  if (hit) fail(`${logPage} contains banned word ${hit}`);
+  const phrases = [
+    "Some states ask for their own form. Check with your state's licensing agency.",
+    "Every minute behind the wheel counts, parking practice included.",
+    "It isn't a state filing.",
+    templateHref,
+  ];
+  for (const phrase of phrases) {
+    if (!html.includes(phrase)) fail(`${logPage} is missing ${JSON.stringify(phrase)}`);
+  }
+}
+
+const csvPath = "assets/templates/supervised-driving-log.csv";
+const csvHeader = "Date,Start Time,End Time,Total Minutes,Day or Night,Miles,Skills Practiced,Supervisor Name,Supervisor Signature";
+if (!fs.existsSync(csvPath)) {
+  fail(`${csvPath} is missing`);
+} else {
+  const csv = fs.readFileSync(csvPath, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const lines = csv.split("\n").filter((line) => line.length > 0);
+  if (lines[0] !== csvHeader) fail(`${csvPath} header is ${JSON.stringify(lines[0] || "")}`);
+  if (lines.length !== 16) fail(`${csvPath} has ${lines.length} rows; expected a header and 15 blank rows`);
+  for (const line of lines) {
+    if (/^[=+\-@]/.test(line) || /,[=+\-@]/.test(line)) fail(`${csvPath} has a formula-injection prefix`);
+  }
+  for (const line of lines.slice(1)) {
+    if (line !== ",,,,,,,,") fail(`${csvPath} blank row is ${JSON.stringify(line)}`);
+  }
 }
 
 for (const state of sortedStates(data)) {

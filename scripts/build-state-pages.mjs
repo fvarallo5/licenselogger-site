@@ -76,6 +76,7 @@ export function sitemapLocs(data) {
     `${LIVE}/privacy.html`,
     `${LIVE}/terms.html`,
     `${LIVE}/state-driving-hours`,
+    `${LIVE}/templates/supervised-driving-log`,
     ...sortedStates(data).map((state) => `${LIVE}/state-driving-hours/${state.slug}`),
   ];
 }
@@ -426,6 +427,52 @@ function statePage(states, index) {
   });
 }
 
+function logPage(states) {
+  const forms = [];
+  for (const state of states) {
+    const name = publicFormName(state.form_name);
+    const url = (state.form_url || "").trim();
+    if (!name || !url) continue;
+    if (!/^https?:\/\//i.test(url)) throw new Error(`${state.abbr} form URL is not http(s)`);
+    forms.push({ state, name, url });
+  }
+  if (forms.length === 0) throw new Error("No official state forms to list");
+  const rows = forms.map(({ state, name, url }) => (
+    `              <tr>\n                <th scope="row"><a href="/state-driving-hours/${state.slug}">${esc(state.name)}</a></th>\n                <td data-label="Official Form"><a href="${esc(url)}">${esc(name)}</a></td>\n              </tr>`
+  )).join("\n");
+  const crumbs = [
+    { name: "Home", href: "/", url: `${LIVE}/` },
+    { name: "Driving Log Template", href: "/templates/supervised-driving-log", url: `${LIVE}/templates/supervised-driving-log` },
+  ];
+  const mainTemplate = fs.readFileSync(path.join(process.cwd(), "templates/log-page-main.html"), "utf8");
+  const main = fill(mainTemplate, {
+    __BREADCRUMB__: crumbNav(crumbs),
+    __FORM_ROWS__: rows,
+  });
+  const title = "Free Supervised Driving Log Template | LicenseLogger";
+  const description = "Download a free printable driving log with date, time, day or night, miles, skills practiced and supervisor signature. Find your state's own form too.";
+  const creative = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: "Free Supervised Driving Log Template",
+    description,
+    url: `${LIVE}/templates/supervised-driving-log`,
+    isAccessibleForFree: true,
+    publisher: {
+      "@type": "Organization",
+      name: "LicenseLogger",
+      url: `${LIVE}/`,
+    },
+  };
+  return pageDocument({
+    title,
+    description,
+    canonical: `${LIVE}/templates/supervised-driving-log`,
+    jsonLd: `${jsonScript(creative)}\n  ${jsonScript(breadcrumbLd(crumbs))}`,
+    main,
+  });
+}
+
 function sitemapXml(data) {
   const urls = sitemapLocs(data).map((loc) => `  <url><loc>${loc}</loc></url>`).join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -450,6 +497,10 @@ export function buildOutput(data) {
   const index = indexPage(data, states);
   assertClean("state-driving-hours.html", index);
   files.set("state-driving-hours.html", index.endsWith("\n") ? index : `${index}\n`);
+  const log = logPage(states);
+  const logFile = "templates/supervised-driving-log.html";
+  assertClean(logFile, log);
+  files.set(logFile, log.endsWith("\n") ? log : `${log}\n`);
   states.forEach((state, indexNumber) => {
     const html = statePage(states, indexNumber);
     const rel = `state-driving-hours/${state.slug}.html`;

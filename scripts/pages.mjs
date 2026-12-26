@@ -15,6 +15,9 @@ export function contentPages() {
   if (fs.existsSync("state-driving-hours.html")) {
     pages.push({ path: "/state-driving-hours", name: "state-driving-hours" });
   }
+  if (fs.existsSync("templates/supervised-driving-log.html")) {
+    pages.push({ path: "/templates/supervised-driving-log", name: "supervised-driving-log" });
+  }
   const dir = "state-driving-hours";
   if (fs.existsSync(dir)) {
     for (const name of fs.readdirSync(dir).filter((file) => file.endsWith(".html")).sort()) {
@@ -39,7 +42,12 @@ export function familiesReady() {
 export function a11yPaths() {
   return contentPages()
     .map((page) => page.path)
-    .filter((pagePath) => pagePath === "/" || pagePath === "/families" || pagePath.startsWith("/state-driving-hours"));
+    .filter((pagePath) => (
+      pagePath === "/"
+      || pagePath === "/families"
+      || pagePath.startsWith("/state-driving-hours")
+      || pagePath === "/templates/supervised-driving-log"
+    ));
 }
 
 // 390 px sample: a long state name, DC, and a state whose hours are staged.
@@ -61,6 +69,7 @@ export function reviewShotPages() {
     "/",
     "/families",
     "/state-driving-hours",
+    "/templates/supervised-driving-log",
     "/state-driving-hours/new-jersey",
     "/state-driving-hours/iowa",
     "/privacy.html",
@@ -77,6 +86,7 @@ export function canonicalFor(file) {
   if (file === "privacy.html") return `${LIVE}/privacy.html`;
   if (file === "terms.html") return `${LIVE}/terms.html`;
   if (file === "state-driving-hours.html") return `${LIVE}/state-driving-hours`;
+  if (file === "templates/supervised-driving-log.html") return `${LIVE}/templates/supervised-driving-log`;
   const match = /^state-driving-hours\/([a-z0-9-]+)\.html$/.exec(file);
   if (match) return `${LIVE}/state-driving-hours/${match[1]}`;
   return "";
