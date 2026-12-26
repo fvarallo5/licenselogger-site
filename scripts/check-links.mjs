@@ -10,6 +10,8 @@ try {
     recurse: true,
     timeout: 15000,
     linksToSkip: [
+      // Agency form links are required and many block this checker. Owned pages use root-relative URLs, which stay on the local server.
+      "^https://",
       "mailto:",
       "https://licenselogger.com",
       "https://www.licenselogger.com",

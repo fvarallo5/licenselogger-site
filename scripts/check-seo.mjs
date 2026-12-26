@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import { canonicalFor, contentPages, htmlFileFor } from "./pages.mjs";
+import { loadStates, sitemapLocs } from "./build-state-pages.mjs";
 
 const failures = [];
 const notes = [];
@@ -13,7 +15,9 @@ function note(message) {
   console.log(`check:seo ${message}`);
 }
 
-const htmlFiles = fs.readdirSync(".").filter((name) => name.endsWith(".html"));
+const htmlFiles = [...contentPages().map((page) => htmlFileFor(page.path)), "og.html"].filter((name, index, all) => (
+  fs.existsSync(name) && all.indexOf(name) === index
+));
 const headerFiles = ["_headers", "headers", "_headers.json"].filter((name) => fs.existsSync(name));
 const publicHtml = htmlFiles.filter((name) => name !== "og.html");
 const noindexWord = /noindex/i;
@@ -102,17 +106,11 @@ for (const file of [...htmlFiles, ...headerFiles]) {
   if (/\[YOUR PRICE\]/i.test(text)) fail(`${file} contains [YOUR PRICE]`);
 }
 
-const requiredCanonicals = {
-  "index.html": `${liveOrigin}/`,
-  "families.html": `${liveOrigin}/families`,
-  "privacy.html": `${liveOrigin}/privacy.html`,
-  "terms.html": `${liveOrigin}/terms.html`,
-};
-
 for (const file of publicHtml) {
   const text = fs.readFileSync(file, "utf8");
   const canonicals = tags(text, /<link\b[^>]*rel\s*=\s*["']canonical["'][^>]*>/gi);
-  const expected = requiredCanonicals[file];
+  const expected = canonicalFor(file);
+  const needsOg = file === "index.html" || file === "families.html" || file === "state-driving-hours.html" || file.startsWith("state-driving-hours/");
   if (expected) {
     if (canonicals.length !== 1) fail(`${file} has ${canonicals.length} canonical links; expected 1`);
     else if (attr(canonicals[0], "href") !== expected) {
@@ -126,13 +124,14 @@ for (const file of publicHtml) {
     }
   }
   const ogUrls = tags(text, /<meta\b[^>]*property\s*=\s*["']og:url["'][^>]*>/gi);
-  if (file === "index.html" || file === "families.html") {
+  if (needsOg && expected) {
     if (ogUrls.length !== 1) fail(`${file} has ${ogUrls.length} og:url tags; expected 1`);
+    else if (attr(ogUrls[0], "content") !== expected) {
+      fail(`${file} og:url is ${attr(ogUrls[0], "content") || "missing"}; expected ${expected}`);
+    }
   }
   for (const tag of ogUrls) {
     const content = attr(tag, "content");
-    const expectedOg = file === "families.html" ? `${liveOrigin}/families` : file === "index.html" ? `${liveOrigin}/` : null;
-    if (expectedOg && content !== expectedOg) fail(`${file} og:url is ${content}; expected ${expectedOg}`);
     if (!content.startsWith(liveOrigin)) fail(`${file} og:url is not on ${liveOrigin}: ${content}`);
   }
 }
@@ -175,12 +174,12 @@ if (!fs.existsSync("robots.txt")) {
   }
 }
 
-const sitemapLocs = [
-  "https://licenselogger.com/",
-  "https://licenselogger.com/families",
-  "https://licenselogger.com/privacy.html",
-  "https://licenselogger.com/terms.html",
-];
+let sitemapLocList = [];
+try {
+  sitemapLocList = sitemapLocs(loadStates());
+} catch (error) {
+  fail(error.message);
+}
 
 if (!fs.existsSync("sitemap.xml")) {
   fail("sitemap.xml is missing");
@@ -188,12 +187,12 @@ if (!fs.existsSync("sitemap.xml")) {
   const sitemap = fs.readFileSync("sitemap.xml", "utf8");
   if (!sitemap.includes("<urlset") || !sitemap.includes("</urlset>")) fail("sitemap.xml is not a urlset");
   const locs = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((match) => match[1]);
-  const missing = sitemapLocs.filter((loc) => !locs.includes(loc));
-  const extra = locs.filter((loc) => !sitemapLocs.includes(loc));
-  if (missing.length || extra.length || locs.length !== sitemapLocs.length) {
-    fail(`sitemap.xml locs are ${locs.join(", ") || "none"}`);
+  const missing = sitemapLocList.filter((loc) => !locs.includes(loc));
+  const extra = locs.filter((loc) => !sitemapLocList.includes(loc));
+  if (missing.length || extra.length || locs.length !== sitemapLocList.length) {
+    fail(`sitemap.xml is missing ${missing.length} URLs and has ${extra.length} unexpected URLs`);
   } else {
-    note("sitemap.xml lists /, /families, privacy and terms");
+    note(`sitemap.xml lists ${locs.length} URLs, including the state hour pages`);
   }
 }
 
@@ -214,6 +213,7 @@ if (!fs.existsSync("llms.txt")) {
     "https://licenselogger.com/families",
     "https://licenselogger.com/privacy.html",
     "https://licenselogger.com/terms.html",
+    "https://licenselogger.com/state-driving-hours",
   ];
   for (const phrase of required) {
     if (!llms.includes(phrase)) fail(`llms.txt is missing ${JSON.stringify(phrase)}`);
@@ -241,6 +241,9 @@ if (!navBlock(home, "Main").includes('href="/families"')) fail("main nav does no
 if (!navBlock(home, "Footer").includes('href="/families"')) fail("footer does not link to /families");
 if (!navBlock(families, "Main").includes('href="/families"')) fail("families main nav does not link to /families");
 if (!navBlock(families, "Footer").includes('href="/families"')) fail("families footer does not link to /families");
+if (!home.includes(">See Every State<")) fail("home state section does not link See Every State");
+if (!navBlock(home, "Footer").includes('href="/state-driving-hours"')) fail("home footer does not link the state index");
+if (!navBlock(families, "Footer").includes('href="/state-driving-hours"')) fail("families footer does not link the state index");
 
 const homeBlocks = jsonLdBlocks(home);
 const homeBad = homeBlocks.filter((block) => block.__error);
@@ -332,5 +335,65 @@ for (const file of htmlFiles) {
   }
 }
 note(`${parsed} JSON-LD block${parsed === 1 ? "" : "s"} parsed`);
+
+const stateFiles = htmlFiles.filter((file) => file === "state-driving-hours.html" || file.startsWith("state-driving-hours/"));
+const seenTitles = new Map();
+const seenDescriptions = new Map();
+for (const file of stateFiles) {
+  const text = fs.readFileSync(file, "utf8");
+  const h1s = [...text.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  if (h1s.length !== 1) fail(`${file} has ${h1s.length} h1 elements`);
+  const title = norm((text.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "");
+  const descriptionTag = tags(text, /<meta\b[^>]*name\s*=\s*["']description["'][^>]*>/i)[0] || "";
+  const description = norm(attr(descriptionTag, "content"));
+  if (!title) fail(`${file} is missing a title`);
+  if (!description) fail(`${file} is missing a meta description`);
+  if (seenTitles.has(title)) fail(`${file} title duplicates ${seenTitles.get(title)}`);
+  else seenTitles.set(title, file);
+  if (seenDescriptions.has(description)) fail(`${file} description duplicates ${seenDescriptions.get(description)}`);
+  else seenDescriptions.set(description, file);
+  if (/noindex/i.test(text)) fail(`${file} has noindex`);
+  const blocks = jsonLdBlocks(text).filter((block) => !block.__error);
+  const types = blocks.map((block) => block["@type"]);
+  if (!types.includes("BreadcrumbList")) fail(`${file} is missing BreadcrumbList JSON-LD`);
+  const crumbs = blocks.find((block) => block["@type"] === "BreadcrumbList");
+  const items = crumbs && Array.isArray(crumbs.itemListElement) ? crumbs.itemListElement : [];
+  if (!items[0] || items[0].name !== "Home" || !items[1] || items[1].name !== "State Driving Hours") {
+    fail(`${file} breadcrumb does not start Home / State Driving Hours`);
+  }
+  if (file === "state-driving-hours.html") {
+    if (items.length !== 2) fail("state index breadcrumb length is not 2");
+    if (types.includes("FAQPage")) fail("state index has FAQPage JSON-LD");
+    const list = blocks.find((block) => block["@type"] === "ItemList");
+    const urls = list && Array.isArray(list.itemListElement) ? list.itemListElement.map((item) => item.url) : [];
+    const expectedUrls = sitemapLocList.filter((loc) => loc.includes("/state-driving-hours/"));
+    if (urls.length !== 51 || urls.join("\n") !== expectedUrls.join("\n")) {
+      fail("state index ItemList does not list the 51 state pages");
+    }
+  } else {
+    if (items.length !== 3) fail(`${file} breadcrumb length is not 3`);
+    if (!types.includes("FAQPage")) fail(`${file} is missing FAQPage JSON-LD`);
+    const faqBlock = blocks.find((block) => block["@type"] === "FAQPage");
+    const faqSection = text.match(/<section class="faq[\s\S]*?<\/section>/);
+    const visible = faqSection
+      ? [...faqSection[0].matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map((match) => ({
+        q: norm(match[1]),
+        a: norm(match[2]),
+      }))
+      : [];
+    if (!faqBlock || !Array.isArray(faqBlock.mainEntity) || faqBlock.mainEntity.length !== visible.length || visible.length !== 2) {
+      fail(`${file} FAQPage does not match the two visible questions`);
+    } else {
+      faqBlock.mainEntity.forEach((entry, index) => {
+        const question = norm(entry.name || "");
+        const answer = norm(entry.acceptedAnswer && entry.acceptedAnswer.text ? entry.acceptedAnswer.text : "");
+        if (question !== visible[index].q || answer !== visible[index].a) {
+          fail(`${file} FAQ entry ${index + 1} does not match the visible text`);
+        }
+      });
+    }
+  }
+}
+if (stateFiles.length !== 52) fail(`expected 52 state hour files, found ${stateFiles.length}`);
 
 if (failures.length > 0) process.exit(1);

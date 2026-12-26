@@ -24,6 +24,7 @@ LicenseLogger is software for driving schools. It keeps every student's lessons,
 - [Families](https://licenselogger.com/families): What a school invite means for parents and students, and the student-app waitlist.
 - [Privacy](https://licenselogger.com/privacy.html): Privacy Policy.
 - [Terms](https://licenselogger.com/terms.html): Terms of Service.
+- [State Driving Hours](https://licenselogger.com/state-driving-hours): Supervised practice hours, night hours, and permit time for all 50 states and DC.
 
 ## Summary
 

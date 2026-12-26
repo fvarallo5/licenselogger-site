@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
-import { contentPages } from "./pages.mjs";
+import { reviewShotPages } from "./pages.mjs";
 import { startServer } from "./static-server.mjs";
 
 const widths = [1440, 390];
@@ -55,7 +55,7 @@ try {
   const page = await context.newPage();
   for (const width of widths) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
-    for (const entry of contentPages()) {
+    for (const entry of reviewShotPages()) {
       const response = await page.goto(`${server.origin}${entry.path}`, { waitUntil: "networkidle" });
       if (!response || response.status() >= 400) {
         throw new Error(`${entry.path} returned ${response ? response.status() : "no response"}`);
