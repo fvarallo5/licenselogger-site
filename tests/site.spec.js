@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { test, expect } from "@playwright/test";
-import { contentPages, familiesReady } from "../scripts/pages.mjs";
+import { familiesReady, overflowPages } from "../scripts/pages.mjs";
 
 async function overflowPx(page) {
   return page.evaluate(() => {
@@ -12,7 +12,7 @@ async function overflowPx(page) {
 test("reduced motion runs no transition or animation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 900 });
-  for (const entry of contentPages()) {
+  for (const entry of overflowPages()) {
     await page.goto(entry.path);
     const card = page.locator(".card, .lift").first();
     if (await card.count()) await card.hover();
@@ -47,7 +47,7 @@ test("reduced motion runs no transition or animation", async ({ page }) => {
 
 test("no horizontal overflow at 390", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const entry of contentPages()) {
+  for (const entry of overflowPages()) {
     const response = await page.goto(entry.path);
     expect(response?.status(), entry.path).toBeLessThan(400);
     const extra = await overflowPx(page);
@@ -267,4 +267,38 @@ test("sample-school screens switch by click and keyboard with no autoplay", asyn
   await expect(page.locator("#shot-panel-sign-offs")).toBeVisible();
   await page.keyboard.press("Home");
   await expect(page.locator("#shot-panel-today")).toBeVisible();
+});
+
+test("state picker shows reconciled hours from the canonical export", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#stateSelect option")).toHaveCount(51);
+  await expect(page.locator("#stName")).toHaveText("Texas");
+  await expect(page.locator("#stPractice")).toHaveText("30");
+  await expect(page.locator("#stNight")).toHaveText("10");
+  await expect(page.locator("#stHold")).toHaveText("—");
+  await expect(page.locator("#stNote")).toContainText("no listed permit hold");
+
+  await page.locator("#stateSelect").selectOption("AR");
+  await expect(page.locator("#stPractice")).toHaveText("—");
+  await expect(page.locator("#stNight")).toHaveText("—");
+
+  await page.locator("#stateSelect").selectOption("MS");
+  await expect(page.locator("#stPractice")).toHaveText("—");
+
+  await page.locator("#stateSelect").selectOption("HI");
+  await expect(page.locator("#stPractice")).toHaveText("—");
+  await expect(page.locator("#stNight")).toHaveText("—");
+
+  await page.locator("#stateSelect").selectOption("AK");
+  await expect(page.locator("#stPractice")).toHaveText("40");
+  await expect(page.locator("#stNight")).toHaveText("—");
+
+  await page.locator("#stateSelect").selectOption("IA");
+  await expect(page.locator("#stPractice")).toHaveText("30");
+
+  await page.locator("#stateSelect").selectOption("OR");
+  await expect(page.locator("#stPractice")).toHaveText("100");
+
+  await page.locator("#stateSelect").selectOption("CT");
+  await expect(page.locator("#stNight")).toHaveText("5");
 });

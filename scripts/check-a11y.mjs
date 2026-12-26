@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { familiesReady } from "./pages.mjs";
+import { a11yPaths } from "./pages.mjs";
 import { startServer } from "./static-server.mjs";
 
 const viewports = [
@@ -8,12 +8,7 @@ const viewports = [
   { width: 390, height: 844 },
 ];
 
-const paths = ["/"];
-if (familiesReady()) {
-  paths.push("/families");
-} else {
-  console.log("check:a11y skip /families until S03 adds families.html");
-}
+const paths = a11yPaths();
 
 const server = await startServer();
 const browser = await chromium.launch();

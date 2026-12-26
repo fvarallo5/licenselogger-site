@@ -1,10 +1,11 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { contentPages, htmlFileFor } from "./pages.mjs";
 
 const bin = "node_modules/.bin/html-validate";
-const pages = fs
-  .readdirSync(".")
-  .filter((name) => name.endsWith(".html") && name !== "og.html")
+const pages = contentPages()
+  .map((page) => htmlFileFor(page.path))
+  .filter((file) => fs.existsSync(file) && file !== "og.html")
   .sort();
 
 function run(args) {
